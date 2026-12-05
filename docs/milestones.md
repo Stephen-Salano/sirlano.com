@@ -6,16 +6,16 @@ The 20% rule applies here too: finishing the last 20% *is* the milestone.
 ## M0: Foundations (no code)
 - [x] Create `~/Salano/{Me,portfolio}` (2026-12-05)
 - [x] Plan + tokens (`docs/redesign-plan.md`, `docs/design/tokens.css`)
-- [ ] Answer `~/Salano/Me/profile/open-questions.md`, then write `Me/profile/profile.md`
+- [x] Answer `~/Salano/Me/profile/open-questions.md`, then write `Me/profile/profile.md` (2026-12-05)
 - [ ] Logo SVG (mark + wordmark) in `Me/Assets/Logo/`
 - [x] Blush illustrations of me → `Me/Assets/Illustrations/` (2026-12-05)
 - [x] Company logos (TIZI, AfyaRekod, Paystack) + devicon SVGs → `Me/Assets/` (2026-12-05)
 - [x] Tmuxinator config `~/.config/tmuxinator/portfolio.yml` (2026-12-05)
 - [ ] Final photo cropped square → `Me/Assets/Photos/`
-- [ ] Verify `--color-accent` against the Paper illustration (1 MCP call)
-- [ ] Cal.com event slug (e.g. `cal.com/<user>/30min`)
+- [x] Verify `--color-accent`: not in the Paper frames, so no colour accent; accent = ink (2026-12-05)
+- [ ] Cal.com event slug (e.g. `cal.com/<user>/30min`): deferred, needed by M4
 
-**Done when:** all assets are in `Me/brand/` and every open question has an answer.
+**Done when:** all assets are in `Me/Assets/` and every open question has an answer.
 
 ## M1: Scaffold + deploy pipeline
 - [ ] `pnpm create nuxt@latest` (Nuxt 4.7.x) in `~/Salano/portfolio`, Node 26, pnpm

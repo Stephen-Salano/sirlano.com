@@ -14,9 +14,11 @@
   --color-ink-muted: rgb(26 10 6 / 0.6);   /* body text (#1A0A0699) */
   --color-ink-subtle: rgb(26 10 6 / 0.45); /* meta, dates; check AA at 14px+ */
   --color-border: rgb(26 10 6 / 0.08);     /* hairline dividers between sections */
-  --color-accent: #e4572e;        /* illustration orange-red; VERIFY with 1 Paper call before build */
-  --color-accent-ink: #ffffff;
-  --color-focus: #e4572e;
+  /* No colour accent (decided 2026-12-05): the Paper frames use cream + ink only, and #e4572e was never in them.
+     Emphasis comes from weight, underline and the inverse buttons. Tokyo Night mode is where the colour lives. */
+  --color-accent: var(--color-ink);
+  --color-accent-ink: var(--color-bg);
+  --color-focus: var(--color-ink);
 
   /* Experience logo tiles (company-specific, from design) */
   --color-tile-blue: #2b4eff;
@@ -65,7 +67,8 @@
   --color-ink-muted: rgb(246 237 228 / 0.7);
   --color-ink-subtle: rgb(246 237 228 / 0.5);
   --color-border: rgb(246 237 228 / 0.1);
-  --color-accent: #ff7a52;
+  --color-accent: var(--color-ink);
+  --color-focus: var(--color-ink);
 }
 
 /* ---------- Neovim mode: Tokyo Night ---------- */

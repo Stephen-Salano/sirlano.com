@@ -334,7 +334,7 @@ Matches the reference screenshots (LazyVim dashboard, Explorer, terminal split).
 
 ## 17. Open questions (in `~/Salano/Me/profile/open-questions.md`)
 
-Psyllabus as a project or as Axiss CTO experience; ~~SportPesa~~ (decided: not listed); TIZI start month; Courigistics Java 21 vs 25; AfyaRekod dates; confirm hello@sirlano.com. More photos to come.
+All answered 2026-12-05 (see `open-questions.md` and `profile.md`): Psyllabus is Axiss CTO experience (Jan to May 2026); SportPesa not listed; TIZI Sep 2026 to present; Courigistics Java 21 + Spring Boot 3.5.6; AfyaRekod Jul to Dec 2022; hello@sirlano.com; no diploma; English + Kiswahili; clean mode has no colour accent. Still open: Cal.com slug (M4). More photos to come.
 
 ## 18. Verification
 
