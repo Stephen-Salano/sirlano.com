@@ -29,7 +29,7 @@ const title = computed(() => props.profile.hero.title)
       style="--rise-delay: 160ms"
       aria-hidden="true"
     >
-      <span class="text-(--splash)">\begin</span><span class="text-dimmed">{</span><span class="typed text-highlighted" :style="{ '--chars': title.length }">{{ title }}</span><span class="caret" /><span class="text-dimmed">}</span>
+      <span class="text-(--splash-text)">\begin</span><span class="text-dimmed">{</span><span class="typed text-highlighted" :style="{ '--chars': title.length }">{{ title }}</span><span class="caret" /><span class="text-dimmed">}</span>
     </p>
     <p class="rise mt-5 max-w-md text-toned" style="--rise-delay: 240ms">
       {{ profile.hero.pitch }}

@@ -53,6 +53,8 @@
  */
 :root {
   --splash: #e35638;
+  /* Splash as text: darkened toward ink to pass AA (about 5:1 on cream). */
+  --splash-text: color-mix(in srgb, var(--splash) 72%, var(--color-ink));
 
   --ui-bg: var(--color-cream);
   --ui-bg-muted: var(--color-cream-raised);
@@ -79,6 +81,7 @@
 
 .dark {
   --splash: #ff7a52;
+  --splash-text: var(--splash);
 
   --ui-bg: var(--color-ember);
   --ui-bg-muted: var(--color-ember-raised);

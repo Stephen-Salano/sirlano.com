@@ -1,8 +1,10 @@
 <script setup lang="ts">
 const data = await useHomeData()
 
+// The home tab reads "Stephen Salano | Full-stack Engineer": name first, so no site-name template here.
+useHead({ titleTemplate: null })
 useSeoMeta({
-  title: 'Full-stack Engineer in Nairobi',
+  title: 'Stephen Salano | Full-stack Engineer',
   description: 'Stephen Salano, full-stack engineer in Nairobi with a backend focus. Java, Spring Boot, Nuxt and PostgreSQL. Open to remote roles in EMEA.'
 })
 

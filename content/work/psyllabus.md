@@ -12,5 +12,5 @@ role: CTO & lead engineer, built the backend
 period: Jan to May 2026
 stack: [Java 21, Spring Boot 3.5, PostgreSQL, Redis, RabbitMQ, Flyway, Prometheus, Grafana, Sentry]
 featured: true
-order: 2
+order: 4
 ---

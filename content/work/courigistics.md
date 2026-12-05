@@ -10,5 +10,5 @@ visibility: private
 role: Solo
 stack: [Java 21, Spring Boot 3.5, PostgreSQL, PostGIS, WebSockets, JWT, React]
 featured: true
-order: 4
+order: 3
 ---

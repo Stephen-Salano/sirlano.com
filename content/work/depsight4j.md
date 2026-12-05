@@ -12,5 +12,5 @@ period: 2026
 stack: [Java 21, Spring Boot 4, PostgreSQL, Flyway, WebClient, MapStruct]
 repo: https://github.com/Stephen-Salano/depsight-api
 featured: true
-order: 3
+order: 2
 ---
