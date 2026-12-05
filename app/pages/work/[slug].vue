@@ -20,7 +20,7 @@ useSeoMeta({ title: project.title, description: project.summary })
 </script>
 
 <template>
-  <article class="mx-auto max-w-(--container-page) px-6 pt-10 pb-20 lg:px-10">
+  <article class="mx-auto max-w-(--container-page) px-6 pt-10 pb-20 lg:px-10 xl:max-w-[66rem]">
     <NuxtLink to="/#work" class="inline-flex items-center gap-1 text-small text-muted hover:text-highlighted">
       <UIcon name="i-lucide-arrow-left" class="size-4" /> All work
     </NuxtLink>
@@ -92,8 +92,9 @@ class="inline-flex items-center gap-1 text-highlighted hover:underline">Code <UI
       description="I describe the architecture and the decisions, not the code or anyone's data."
     />
 
-    <ArticleToc :links="project.body?.toc?.links ?? []" />
-    <ContentRenderer :value="project" class="article-prose" />
+    <ArticleBody :links="project.body?.toc?.links ?? []">
+      <ContentRenderer :value="project" class="article-prose" />
+    </ArticleBody>
 
     <section v-if="posts.length" class="mt-16" aria-labelledby="build-log">
       <h2 id="build-log" class="font-display text-h2 text-highlighted">
