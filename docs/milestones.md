@@ -7,13 +7,13 @@ The 20% rule applies here too: finishing the last 20% *is* the milestone.
 - [x] Create `~/Salano/{Me,portfolio}` (2026-12-05)
 - [x] Plan + tokens (`docs/redesign-plan.md`, `docs/design/tokens.css`)
 - [x] Answer `~/Salano/Me/profile/open-questions.md`, then write `Me/profile/profile.md` (2026-12-05)
-- [ ] Logo SVG (mark + wordmark) in `Me/Assets/Logo/`
+- [x] Logo SVG (mark + wordmark) in `Me/Assets/Logo/`: `s_` mark + Geist SemiBold wordmark, outlined (2026-12-05)
 - [x] Blush illustrations of me → `Me/Assets/Illustrations/` (2026-12-05)
 - [x] Company logos (TIZI, AfyaRekod, Paystack) + devicon SVGs → `Me/Assets/` (2026-12-05)
 - [x] Tmuxinator config `~/.config/tmuxinator/portfolio.yml` (2026-12-05)
-- [ ] Final photo cropped square → `Me/Assets/Photos/`
+- [x] Final photo cropped square → `Me/Assets/Photos/profile-square.jpg` (2026-12-05)
 - [x] Verify `--color-accent`: not in the Paper frames, so no colour accent; accent = ink (2026-12-05)
-- [ ] Cal.com event slug (e.g. `cal.com/<user>/30min`): deferred, needed by M4
+- [x] Cal.com event slug: `cal.com/stephen-salano/30min` (2026-12-05). Free plan, so no brand colours in Cal.com; try embed theming in M4
 
 **Done when:** all assets are in `Me/Assets/` and every open question has an answer.
 

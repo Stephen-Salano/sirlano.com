@@ -204,7 +204,7 @@ Grouped the way the current site, the CV and Enoch's `stack.toml` do it: labelle
 
 ## 8. Brand assets
 
-- **Logo:** an original mark plus a "salano" wordmark, as hand-written SVG in `Me/brand/logo/`, iterated by viewing it in the browser. Paper isn't needed.
+- **Logo (done 2026-12-05):** an ink tile with a monoline "s" and an underscore cursor (`s_`, a shell prompt), plus a "salano" wordmark in Geist SemiBold converted to outlines. Files and usage: `Me/Assets/Logo/README.md`.
   - One master SVG produces the favicon (SVG, ICO 32, apple-touch 180), the OG card and the nav mark.
   - In Neovim mode it becomes the ASCII "SALANO" header.
 - **Illustrations: done (2026-12-05).** Blush avatars of me are in `~/Salano/Me/Assets/Illustrations/`:
@@ -334,7 +334,7 @@ Matches the reference screenshots (LazyVim dashboard, Explorer, terminal split).
 
 ## 17. Open questions (in `~/Salano/Me/profile/open-questions.md`)
 
-All answered 2026-12-05 (see `open-questions.md` and `profile.md`): Psyllabus is Axiss CTO experience (Jan to May 2026); SportPesa not listed; TIZI Sep 2026 to present; Courigistics Java 21 + Spring Boot 3.5.6; AfyaRekod Jul to Dec 2022; hello@sirlano.com; no diploma; English + Kiswahili; clean mode has no colour accent. Still open: Cal.com slug (M4). More photos to come.
+All answered 2026-12-05 (see `open-questions.md` and `profile.md`): Psyllabus is Axiss CTO experience (Jan to May 2026); SportPesa not listed; TIZI Sep 2026 to present; Courigistics Java 21 + Spring Boot 3.5.6; AfyaRekod Jul to Dec 2022; hello@sirlano.com; no diploma; English + Kiswahili; clean mode has no colour accent. Cal.com: `cal.com/stephen-salano/30min`. More photos to come.
 
 ## 18. Verification
 
