@@ -18,10 +18,10 @@ The 20% rule applies here too: finishing the last 20% *is* the milestone.
 **Done when:** all assets are in `Me/Assets/` and every open question has an answer.
 
 ## M1: Scaffold + deploy pipeline
-- [ ] `pnpm create nuxt@latest` (Nuxt 4.7.x) in `~/Salano/portfolio`, Node 26, pnpm
-- [ ] Modules: @nuxt/ui, @nuxt/content, nuxt-studio, @nuxt/image, @nuxt/fonts, @nuxt/icon, @nuxtjs/seo, nuxt-security, nuxt-llms (check each on its official docs first)
-- [ ] AGENTS.md + CLAUDE.md symlink, ESLint (Tizi style), `.editorconfig`, `.env.example`
-- [ ] Dockerfile (`node:26-slim`, multi-stage, healthcheck); GitHub repo; Actions: lint → typecheck → build
+- [x] `pnpm create nuxt@latest` (Nuxt 4.7.x) in `~/Salano/portfolio`, Node 26, pnpm
+- [x] Modules: @nuxt/ui, @nuxt/content, nuxt-studio, @nuxt/image, @nuxt/fonts, @nuxt/icon, @nuxtjs/seo, nuxt-security, nuxt-llms (check each on its official docs first)
+- [x] AGENTS.md + CLAUDE.md symlink, ESLint (Tizi style), `.editorconfig`, `.env.example`
+- [x] Dockerfile (`node:26-slim`, multi-stage, healthcheck); GitHub repo; Actions: lint → typecheck → build (PR #1, 2026-12-05)
 - [ ] Coolify app on staging.sirlano.com, auto-deploy from the `staging` branch
 
 **Done when:** merging into `staging` deploys a "hello" page over HTTPS on staging, and CI is green.
