@@ -7,29 +7,29 @@ The 20% rule applies here too: finishing the last 20% *is* the milestone.
 - [x] Create `~/Salano/{Me,portfolio}` (2026-12-05)
 - [x] Plan + tokens (`docs/redesign-plan.md`, `docs/design/tokens.css`)
 - [x] Answer `~/Salano/Me/profile/open-questions.md`, then write `Me/profile/profile.md` (2026-12-05)
-- [ ] Logo SVG (mark + wordmark) in `Me/Assets/Logo/`
+- [x] Logo SVG (mark + wordmark) in `Me/Assets/Logo/`: `s_` mark + Geist SemiBold wordmark, outlined (2026-12-05)
 - [x] Blush illustrations of me → `Me/Assets/Illustrations/` (2026-12-05)
 - [x] Company logos (TIZI, AfyaRekod, Paystack) + devicon SVGs → `Me/Assets/` (2026-12-05)
 - [x] Tmuxinator config `~/.config/tmuxinator/portfolio.yml` (2026-12-05)
-- [ ] Final photo cropped square → `Me/Assets/Photos/`
+- [x] Final photo cropped square → `Me/Assets/Photos/profile-square.jpg` (2026-12-05)
 - [x] Verify `--color-accent`: not in the Paper frames, so no colour accent; accent = ink (2026-12-05)
-- [ ] Cal.com event slug (e.g. `cal.com/<user>/30min`): deferred, needed by M4
+- [x] Cal.com event slug: `cal.com/stephen-salano/30min` (2026-12-05). Free plan, so no brand colours in Cal.com; try embed theming in M4
 
 **Done when:** all assets are in `Me/Assets/` and every open question has an answer.
 
 ## M1: Scaffold + deploy pipeline
-- [ ] `pnpm create nuxt@latest` (Nuxt 4.7.x) in `~/Salano/portfolio`, Node 26, pnpm
-- [ ] Modules: @nuxt/ui, @nuxt/content, nuxt-studio, @nuxt/image, @nuxt/fonts, @nuxt/icon, @nuxtjs/seo, nuxt-security, nuxt-llms (check each on its official docs first)
-- [ ] AGENTS.md + CLAUDE.md symlink, ESLint (Tizi style), `.editorconfig`, `.env.example`
-- [ ] Dockerfile (`node:26-slim`, multi-stage, healthcheck); GitHub repo; Actions: lint → typecheck → build
+- [x] `pnpm create nuxt@latest` (Nuxt 4.7.x) in `~/Salano/portfolio`, Node 26, pnpm
+- [x] Modules: @nuxt/ui, @nuxt/content, nuxt-studio, @nuxt/image, @nuxt/fonts, @nuxt/icon, @nuxtjs/seo, nuxt-security, nuxt-llms (check each on its official docs first)
+- [x] AGENTS.md + CLAUDE.md symlink, ESLint (Tizi style), `.editorconfig`, `.env.example`
+- [x] Dockerfile (`node:26-slim`, multi-stage, healthcheck); GitHub repo; Actions: lint → typecheck → build (PR #1, 2026-12-05)
 - [ ] Coolify app on staging.sirlano.com, auto-deploy from the `staging` branch
 
 **Done when:** merging into `staging` deploys a "hello" page over HTTPS on staging, and CI is green.
 
 ## M2: Clean UI
-- [ ] Tokens in `main.css` `@theme`, fonts self-hosted
-- [ ] Rail, header + mode-toggle placeholder, hero, About, Selected work, Experience (the "Proper" look), Education, Certifications, Skills (grouped + icons), Languages, Latest writing, Let's connect
-- [ ] Mobile layout, dark variant
+- [x] Tokens in `main.css` `@theme`, fonts self-hosted (PR, 2026-12-05)
+- [x] Rail, header + mode-toggle placeholder, hero, About, Selected work, Experience (the "Proper" look), Education, Certifications, Skills (grouped + icons), Languages, Latest writing, Let's connect. Hybrid V1/V2 look; Languages is a line in About; Latest writing waits for the first post (M3); How I work added
+- [x] Mobile layout, dark variant
 
 **Done when:** desktop and mobile match the Paper frames, there are no axe errors, and Lighthouse shows 100s on staging.
 

@@ -2,7 +2,7 @@
  * sirlano.com design tokens: source of truth (no Paper tokens; Paper free = 100 MCP calls/week).
  * Clean mode values read from Paper "Portfolio V2 design" (get_computed_styles, 2026-12-05).
  * Tokyo Night values from folke/tokyonight.nvim ("night" style).
- * In the Nuxt app these move into app/assets/css/main.css under @theme, and components use tokens only (no raw hex).
+ * In the Nuxt app these live in app/assets/css/main.css (@theme + Nuxt UI --ui-* variables; dark = `.dark`). Components use tokens only.
  */
 
 :root {
@@ -12,13 +12,16 @@
   --color-bg-inverse: #1a0a06;    /* "Contact Me" / "Download CV" buttons */
   --color-ink: #1a0a06;           /* headings, primary text */
   --color-ink-muted: rgb(26 10 6 / 0.6);   /* body text (#1A0A0699) */
-  --color-ink-subtle: rgb(26 10 6 / 0.45); /* meta, dates; check AA at 14px+ */
+  --color-ink-subtle: rgb(26 10 6 / 0.6);  /* meta, dates. Raised from 0.45 (3.1:1 failed AA); 0.6 is ~5:1 */
   --color-border: rgb(26 10 6 / 0.08);     /* hairline dividers between sections */
   /* No colour accent (decided 2026-12-05): the Paper frames use cream + ink only, and #e4572e was never in them.
      Emphasis comes from weight, underline and the inverse buttons. Tokyo Night mode is where the colour lives. */
   --color-accent: var(--color-ink);
   --color-accent-ink: var(--color-bg);
   --color-focus: var(--color-ink);
+  /* The one splash of colour (sampled from the Blush illustration in Paper, 2026-12-05). Graphics only: the active
+     timeline dot, the scroll progress line, text selection. ~3.4:1 on cream, so never body text. */
+  --color-splash: #e35638;
 
   /* Experience logo tiles (company-specific, from design) */
   --color-tile-blue: #2b4eff;
@@ -28,7 +31,7 @@
   /* ---------- Typography ---------- */
   --font-display: "Habibi", Georgia, serif;   /* headings */
   --font-sans: "Geist", system-ui, sans-serif; /* body/UI */
-  --font-mono: "JetBrains Mono", ui-monospace, monospace; /* code + Neovim mode */
+  --font-mono: "Geist Mono", ui-monospace, monospace; /* labels, code + Neovim mode (one family fewer than JetBrains Mono) */
 
   /* size / line-height / tracking (from Paper) */
   --text-display: 40px;   --leading-display: 48px;   --tracking-display: -0.02em; /* hero h1 */
@@ -69,6 +72,7 @@
   --color-border: rgb(246 237 228 / 0.1);
   --color-accent: var(--color-ink);
   --color-focus: var(--color-ink);
+  --color-splash: #ff7a52;
 }
 
 /* ---------- Neovim mode: Tokyo Night ---------- */

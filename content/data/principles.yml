@@ -1,0 +1,18 @@
+approach:
+  - Build for reliability, not just speed.
+  - Design for the engineer who maintains it next.
+  - Understand the system before optimising it.
+  - Ship working software, then make it excellent.
+items:
+  - title: Design before code
+    body: I write the plan first. Milestones with pass/fail exit criteria, and decision records that say "chose X over Y because".
+    evidence: TIZI, DepSight4J+ and this site all run on written milestones.
+  - title: Build for failure
+    body: Payments that are safe to replay, retries with backoff, dead-letter queues, and an alert when work is overdue.
+    evidence: TIZI's payments and background jobs work this way.
+  - title: AI as a pair, not a pilot
+    body: AI guides and teaches. I plan, break down and implement. Agents work inside guardrails I wrote, and I review every diff and check library facts against current docs.
+    evidence: This site is built that way, in the open.
+  - title: Verify, don't trust
+    body: CI on every change (lint, typecheck, tests against a real Postgres), then Sentry and dashboards in production.
+    evidence: TIZI and Psyllabus both run on it.

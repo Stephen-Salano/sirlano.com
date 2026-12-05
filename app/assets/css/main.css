@@ -1,2 +1,203 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+/*
+ * Design tokens (source: docs/design/tokens.css). Components use these utilities or Nuxt UI's semantic ones
+ * (bg-default, text-muted, border-default, ...), never raw hex.
+ */
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Habibi", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-cream: #fbf5ef;
+  --color-cream-raised: #f4ece3;
+  --color-cream-accented: #ebe0d4;
+  --color-ink: #1a0a06;
+  --color-ember: #15100d;
+  --color-ember-raised: #211a16;
+  --color-ember-accented: #2d241f;
+  --color-paper: #f6ede4;
+  --color-splash: var(--splash);
+
+  --text-display: 40px;
+  --text-display--line-height: 48px;
+  --text-display--letter-spacing: -0.02em;
+  --text-h2: 28px;
+  --text-h2--line-height: 34px;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 18px;
+  --text-h3--line-height: 23px;
+  --text-h3--letter-spacing: -0.02em;
+  --text-body: 16px;
+  --text-body--line-height: 22.4px;
+  --text-body--letter-spacing: -0.02em;
+  --text-small: 14px;
+  --text-small--line-height: 19.6px;
+  --text-small--letter-spacing: -0.02em;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-label--letter-spacing: 0.04em;
+
+  --container-main: 640px;
+  --container-page: 52rem;
+  --container-rail: 312px;
+  --container-prose: 68ch;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * Nuxt UI semantic variables mapped to the tokens. Text contrast on cream: highlighted (ink) 17:1, default 0.8 ink
+ * about 9:1, muted 0.62 ink about 5.3:1, dimmed 0.6 ink about 5:1. Never lower than 0.6 for text (AA at 14px).
+ */
+:root {
+  --splash: #e35638;
+  /* Splash as text: darkened toward ink to pass AA (about 5:1 on cream). */
+  --splash-text: color-mix(in srgb, var(--splash) 72%, var(--color-ink));
+
+  --ui-bg: var(--color-cream);
+  --ui-bg-muted: var(--color-cream-raised);
+  --ui-bg-elevated: var(--color-cream-raised);
+  --ui-bg-accented: var(--color-cream-accented);
+  --ui-bg-inverted: var(--color-ink);
+
+  --ui-text-highlighted: var(--color-ink);
+  --ui-text: rgb(26 10 6 / 0.8);
+  --ui-text-toned: rgb(26 10 6 / 0.72);
+  --ui-text-muted: rgb(26 10 6 / 0.62);
+  --ui-text-dimmed: rgb(26 10 6 / 0.6);
+  --ui-text-inverted: var(--color-cream);
+
+  --ui-border: rgb(26 10 6 / 0.1);
+  --ui-border-muted: rgb(26 10 6 / 0.08);
+  --ui-border-accented: rgb(26 10 6 / 0.18);
+  --ui-border-inverted: var(--color-ink);
+
+  --ui-primary: var(--color-ink);
+  /* Flat: no rounded corners on buttons, cards, chips or the photo (dots stay round). */
+  --ui-radius: 0rem;
+}
+
+.dark {
+  --splash: #ff7a52;
+  --splash-text: var(--splash);
+
+  --ui-bg: var(--color-ember);
+  --ui-bg-muted: var(--color-ember-raised);
+  --ui-bg-elevated: var(--color-ember-raised);
+  --ui-bg-accented: var(--color-ember-accented);
+  --ui-bg-inverted: var(--color-paper);
+
+  --ui-text-highlighted: var(--color-paper);
+  --ui-text: rgb(246 237 228 / 0.86);
+  --ui-text-toned: rgb(246 237 228 / 0.78);
+  --ui-text-muted: rgb(246 237 228 / 0.7);
+  --ui-text-dimmed: rgb(246 237 228 / 0.62);
+  --ui-text-inverted: var(--color-ember);
+
+  --ui-border: rgb(246 237 228 / 0.12);
+  --ui-border-muted: rgb(246 237 228 / 0.08);
+  --ui-border-accented: rgb(246 237 228 / 0.2);
+  --ui-border-inverted: var(--color-paper);
+
+  --ui-primary: var(--color-paper);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-default text-default font-sans text-body;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--splash) 28%, transparent);
+    color: var(--ui-text-highlighted);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ui-text-highlighted);
+    outline-offset: 3px;
+  }
+
+  /* Headings jump below the sticky mobile header, not under it. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/*
+ * Motion: pure CSS, transform/opacity only, off for reduced motion.
+ * .reveal: fades a block up as it scrolls into view (CSS scroll-driven animation). Browsers without
+ *   animation-timeline simply show it: no JavaScript, no flash after hydration, nothing hidden without JS.
+ * .rise: the hero's staged fade-up on load; --rise-delay staggers the parts.
+ */
+@layer components {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  .rise {
+    animation: rise 640ms var(--ease-out-soft) both;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+
+  /* For the LCP image: movement only. Chrome doesn't count an element as painted while its opacity is 0, so fading
+     the hero image in would delay LCP by the length of the fade. */
+  @keyframes rise-move {
+    from {
+      transform: translateY(14px);
+    }
+  }
+
+  .rise-move {
+    animation: rise-move 640ms var(--ease-out-soft) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+
+  /* Theme switch (ColorModeToggle): the new theme grows as a circle from the button. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: mode-reveal 520ms var(--ease-out-soft);
+  }
+
+  @keyframes mode-reveal {
+    from {
+      clip-path: circle(0 at var(--mode-x, 50%) var(--mode-y, 0));
+    }
+    to {
+      clip-path: circle(var(--mode-r, 150vmax) at var(--mode-x, 50%) var(--mode-y, 0));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .rise,
+    .rise-move,
+    .reveal {
+      animation: none;
+    }
+  }
+}

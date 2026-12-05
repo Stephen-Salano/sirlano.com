@@ -1,17 +1,61 @@
 <script setup lang="ts">
+const data = await useHomeData()
+
+// The home tab reads "Stephen Salano | Full-stack Engineer": name first, so no site-name template here.
+useHead({ titleTemplate: null })
 useSeoMeta({
-  title: 'Backend engineer in Nairobi',
-  description: 'Backend engineer in Nairobi. The new site is on its way.'
+  title: 'Stephen Salano | Full-stack Engineer',
+  description: 'Stephen Salano, full-stack engineer in Nairobi with a backend focus. Java, Spring Boot, Nuxt and PostgreSQL. Open to remote roles in EMEA.'
 })
+
+const sections = [
+  { id: 'about', label: 'About', title: 'About' },
+  { id: 'work', label: 'Work', title: 'Selected work' },
+  { id: 'experience', label: 'Experience', title: 'Experience' },
+  { id: 'how-i-work', label: 'Approach', title: 'How I work' },
+  { id: 'skills', label: 'Skills', title: 'Skills' },
+  { id: 'education', label: 'Education', title: 'Education' }
+] as const
+
+// Marks the current section in the header nav.
+useActiveSection([...sections.map(section => section.id), 'connect'])
 </script>
 
 <template>
-  <main class="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-4 p-6">
-    <h1 class="text-4xl font-semibold">
-      Hello, I'm Stephen.
-    </h1>
-    <p class="text-muted">
-      I build Java and Spring backends from Nairobi. This is the new sirlano.com, and it's still being built.
-    </p>
-  </main>
+  <div>
+    <HomeHeroSection :profile="data.profile" />
+
+    <!-- Lazy*/hydrate-never: static sections stay server-rendered HTML and load no JavaScript. -->
+    <div class="mx-auto max-w-(--container-page) px-6 lg:px-10">
+      <HomeSection v-bind="sections[0]">
+        <div class="flex flex-col gap-4 text-toned">
+          <p v-for="paragraph in data.profile.about" :key="paragraph">
+            {{ paragraph }}
+          </p>
+        </div>
+      </HomeSection>
+
+      <HomeSection v-bind="sections[1]">
+        <LazyHomeWorkSection hydrate-never :projects="data.projects" />
+      </HomeSection>
+
+      <HomeSection v-bind="sections[2]">
+        <LazyHomeExperienceSection hydrate-never :items="data.experience" />
+      </HomeSection>
+
+      <HomeSection v-bind="sections[3]">
+        <LazyHomePrinciplesSection hydrate-never :principles="data.principles" />
+      </HomeSection>
+
+      <HomeSection v-bind="sections[4]">
+        <LazyHomeSkillsSection hydrate-never :skills="data.skills" />
+      </HomeSection>
+
+      <HomeSection v-bind="sections[5]">
+        <LazyHomeEducationSection hydrate-never :education="data.education" />
+      </HomeSection>
+    </div>
+
+    <LazyHomeConnectSection hydrate-never :profile="data.profile" />
+  </div>
 </template>

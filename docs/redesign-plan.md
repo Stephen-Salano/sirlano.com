@@ -79,6 +79,12 @@ The career is early, so the **home page carries most of the site**. Separate pag
 
 ## 5. Clean mode UI
 
+> **Direction (decided 2026-12-05): hybrid.** V1's structure ("Full Desktop/Mobile Layout": sticky rail + recruiter-question sections) dressed in V2's visual language ("Version 2 Full Desktop/Tablet/Mobile"): Geist Mono tag labels, a scroll-tracking timeline spine with section dots, soft raised cards, large project cards, numbered How I work cards, the V2 footer. V2's freelancer parts are out: logo wall, stats, services, pricing, testimonials, FAQ, budget fields.
+> - **Rail:** sticky on desktop (only the main column scrolls); collapses to a top profile block below ~1024px. Photo, name, role, blurb (no signature), Nairobi + live local time (EAT), "Open to remote roles" with a pulsing availability dot, GitHub + LinkedIn, Download CV, email with copy button + toast.
+> - **Motion:** staged hero fade-up on load; sections fade up once on entering view; the spine line fills with scroll (CSS scroll-driven animation, JS fallback); subtle hover lift/arrow nudge; the logo cursor blinks on hover. Transform/opacity only; reduced motion turns it all off.
+> - **Colour:** ink + cream, plus `--color-splash` for the active spine dot, progress line and selection only.
+> - **Email:** stephen@sirlano.com. **TIZI title:** Co-founder & CTO.
+
 Based on Paper "Portfolio V2 design":
 - **Values read from the file:** bg `#FBF5EF`, ink `#1A0A06`, muted text: `#1A0A06` at 60%. Habibi 40/48 for display, 18/23 for role titles; Geist 16/22.4 for body, 14/19.6 for small text. All at -0.02em.
 
@@ -204,7 +210,7 @@ Grouped the way the current site, the CV and Enoch's `stack.toml` do it: labelle
 
 ## 8. Brand assets
 
-- **Logo:** an original mark plus a "salano" wordmark, as hand-written SVG in `Me/brand/logo/`, iterated by viewing it in the browser. Paper isn't needed.
+- **Logo (done 2026-12-05):** an ink tile with a monoline "s" and an underscore cursor (`s_`, a shell prompt), plus a "salano" wordmark in Geist SemiBold converted to outlines. Files and usage: `Me/Assets/Logo/README.md`.
   - One master SVG produces the favicon (SVG, ICO 32, apple-touch 180), the OG card and the nav mark.
   - In Neovim mode it becomes the ASCII "SALANO" header.
 - **Illustrations: done (2026-12-05).** Blush avatars of me are in `~/Salano/Me/Assets/Illustrations/`:
@@ -334,7 +340,7 @@ Matches the reference screenshots (LazyVim dashboard, Explorer, terminal split).
 
 ## 17. Open questions (in `~/Salano/Me/profile/open-questions.md`)
 
-All answered 2026-12-05 (see `open-questions.md` and `profile.md`): Psyllabus is Axiss CTO experience (Jan to May 2026); SportPesa not listed; TIZI Sep 2026 to present; Courigistics Java 21 + Spring Boot 3.5.6; AfyaRekod Jul to Dec 2022; hello@sirlano.com; no diploma; English + Kiswahili; clean mode has no colour accent. Still open: Cal.com slug (M4). More photos to come.
+All answered 2026-12-05 (see `open-questions.md` and `profile.md`): Psyllabus is Axiss CTO experience (Jan to May 2026); SportPesa not listed; TIZI Sep 2026 to present; Courigistics Java 21 + Spring Boot 3.5.6; AfyaRekod Jul to Dec 2022; hello@sirlano.com; no diploma; English + Kiswahili; clean mode has no colour accent. Cal.com: `cal.com/stephen-salano/30min`. More photos to come.
 
 ## 18. Verification
 
