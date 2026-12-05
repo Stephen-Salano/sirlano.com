@@ -15,9 +15,9 @@ defineProps<{ skills: SkillsCollectionItem }>()
           <li
             v-for="item in group.items"
             :key="item.name"
-            class="skill-chip inline-flex h-7 items-center gap-1.5 rounded-sm border border-default bg-elevated px-2 text-small text-default"
+            class="skill-chip inline-flex h-7 items-center gap-1.5 border border-default bg-elevated px-2 text-small text-default"
           >
-            <UIcon v-if="item.icon" :name="item.icon" class="skill-chip__icon size-4 shrink-0" />
+            <UIcon v-if="item.icon" :name="item.icon" class="size-4 shrink-0" />
             {{ item.name }}
             <span v-if="item.note" class="text-dimmed">({{ item.note }})</span>
           </li>
@@ -28,15 +28,13 @@ defineProps<{ skills: SkillsCollectionItem }>()
 </template>
 
 <style scoped>
-/* Logos are greyscale at rest and take their colour on hover, so long rows stay calm. */
-.skill-chip__icon {
-  filter: grayscale(1);
-  opacity: 0.8;
-  transition: filter 200ms, opacity 200ms;
+/* Logos keep their own colours; the chip lifts its border on hover. */
+.skill-chip {
+  transition: border-color 200ms, background-color 200ms;
 }
 
-.skill-chip:hover .skill-chip__icon {
-  filter: none;
-  opacity: 1;
+.skill-chip:hover {
+  border-color: var(--ui-border-accented);
+  background: var(--ui-bg-accented);
 }
 </style>

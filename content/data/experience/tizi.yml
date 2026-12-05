@@ -4,9 +4,11 @@ location: Nairobi, Kenya
 start: Sep 2026
 end: Present
 logo: /images/logos/tizi.png
-summary: I'm the only developer of a live multi-sport academy platform covering enrolment, coach operations and parent services.
+summary: I co-founded TIZI and build the whole platform myself, a live operations product for sports academies.
 highlights:
-  - Role, team, guardian and subscription access is enforced on the server, for every academy (tenant).
-  - Moved the platform from Supabase to Neon Postgres and Cloudflare R2.
-stack: [Nuxt, TypeScript, Neon Postgres, Cloudflare R2, pg-boss, Sentry]
+  - Took it from idea to a live product at tizi.software, demoed to a prospect academy.
+  - Built Paystack payments that settle into each academy's own account, plus invoicing, payment pages and a shop.
+  - Built plan and add-on billing, so each academy pays for exactly what it uses.
+  - Made failures visible. Stuck or failed background work raises a Sentry alert, and it can be retried from the platform admin.
+stack: [Nuxt, TypeScript, PostgreSQL, Paystack, pg-boss, Sentry]
 order: 1

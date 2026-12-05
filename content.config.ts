@@ -63,7 +63,8 @@ export default defineContentConfig({
       schema: z.object({
         title: z.string(),
         summary: z.string(),
-        outcome: z.string(),
+        // What I did and why it mattered, for a quick scan.
+        highlights: z.array(z.string()).min(1),
         status: z.enum(['shipped', 'live', 'in-progress', 'completed']),
         visibility: z.enum(['public', 'private']),
         role: z.string(),
@@ -102,12 +103,13 @@ export default defineContentConfig({
           school: z.string(),
           note: z.string().optional()
         })),
+        // Listed only once earned or booked; the section hides while empty.
         certifications: z.array(z.object({
           title: z.string(),
           issuer: z.string(),
           status: z.enum(['planned', 'in-progress', 'earned']),
           url: z.url().optional()
-        }))
+        })).default([])
       })
     }),
 
@@ -115,6 +117,8 @@ export default defineContentConfig({
       type: 'data',
       source: 'data/principles.yml',
       schema: z.object({
+        // The four lines from the old site, shown as a code comment above the cards.
+        approach: z.array(z.string()).min(1),
         items: z.array(z.object({
           title: z.string(),
           body: z.string(),

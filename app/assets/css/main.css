@@ -40,6 +40,7 @@
   --text-label--letter-spacing: 0.04em;
 
   --container-main: 640px;
+  --container-page: 48rem;
   --container-rail: 312px;
   --container-prose: 68ch;
 
@@ -72,7 +73,8 @@
   --ui-border-inverted: var(--color-ink);
 
   --ui-primary: var(--color-ink);
-  --ui-radius: 0.5rem;
+  /* Flat: no rounded corners on buttons, cards, chips or the photo (dots stay round). */
+  --ui-radius: 0rem;
 }
 
 .dark {
@@ -117,7 +119,6 @@
   :focus-visible {
     outline: 2px solid var(--ui-text-highlighted);
     outline-offset: 3px;
-    border-radius: 4px;
   }
 
   /* Headings jump below the sticky mobile header, not under it. */
@@ -150,6 +151,26 @@
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
+    }
+  }
+
+  /* Theme switch (ColorModeToggle): the new theme grows as a circle from the button. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: mode-reveal 520ms var(--ease-out-soft);
+  }
+
+  @keyframes mode-reveal {
+    from {
+      clip-path: circle(0 at var(--mode-x, 50%) var(--mode-y, 0));
+    }
+    to {
+      clip-path: circle(var(--mode-r, 150vmax) at var(--mode-x, 50%) var(--mode-y, 0));
     }
   }
 

@@ -1,4 +1,4 @@
-// The id of the section nearest the reading line (40% down the viewport), for the timeline dots and the nav.
+// The id of the section nearest the reading line (40% down the viewport), for the header nav.
 export function useActiveSection(ids: readonly string[]) {
   const active = useState<string>('active-section', () => ids[0] ?? '')
 

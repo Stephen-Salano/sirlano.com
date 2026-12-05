@@ -4,8 +4,11 @@ location: Nairobi, Kenya
 start: Jan 2026
 end: May 2026
 monogram: A
-summary: Sole backend engineer and technical decision-maker. I built and shipped Psyllabus, a multi-tenant school management SaaS.
+summary: Sole backend engineer and technical decision-maker on a team of three. I built the Psyllabus backend from the ground up and shipped it.
 highlights:
+  - Designed subdomain-based multi-tenancy, so every school's data stays isolated.
+  - Built every service, from academics, grading and attendance to fees, messaging, AI insights and audit logs.
+  - Ran it with Prometheus, Grafana and Loki dashboards and Sentry alerts.
   - The company wound down when the co-founders left.
-stack: [Java, Spring Boot, PostgreSQL, RabbitMQ]
+stack: [Java, Spring Boot, PostgreSQL, Redis, RabbitMQ, Grafana]
 order: 2

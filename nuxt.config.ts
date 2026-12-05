@@ -75,12 +75,22 @@ export default defineNuxtConfig({
     }
   },
 
+  security: {
+    headers: {
+      contentSecurityPolicy: {
+        // nuxt-security's default plus 'wasm-unsafe-eval': @nuxt/content queries a WebAssembly SQLite in the browser on
+        // client-side navigation, and compiling WebAssembly needs it. It allows WASM only, not eval().
+        'script-src': ["'self'", 'https:', "'unsafe-inline'", "'strict-dynamic'", "'nonce-{{nonce}}'", "'wasm-unsafe-eval'"]
+      }
+    }
+  },
+
   // Deployed servers override these at runtime with NUXT_SITE_URL and NUXT_SITE_ENV. The site is indexable only when
   // env is `production`, so staging (NUXT_SITE_ENV=staging) is kept out of search engines.
   site: {
     url: 'https://sirlano.com',
     name: 'Stephen Salano',
-    description: 'Backend engineer in Nairobi, building Java and Spring backends.',
+    description: 'Full-stack engineer in Nairobi with a backend focus: Java, Spring Boot, Nuxt and PostgreSQL.',
     defaultLocale: 'en'
   },
 
@@ -103,7 +113,7 @@ export default defineNuxtConfig({
   llms: {
     domain: 'https://sirlano.com',
     title: 'Stephen Salano',
-    description: 'Backend engineer in Nairobi, building Java and Spring backends.'
+    description: 'Full-stack engineer in Nairobi with a backend focus: Java, Spring Boot, Nuxt and PostgreSQL.'
   },
   aiReady: {
     llmsTxt: false,

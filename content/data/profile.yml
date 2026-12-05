@@ -1,6 +1,6 @@
 name: Stephen Salano
-role: Backend Engineer
-blurb: I build Java and Spring Boot backends, and lately Nuxt apps too.
+role: Full-stack Engineer
+blurb: I build products end to end, from the data model to the UI, with a backend focus.
 location: Nairobi, Kenya
 timezone: Africa/Nairobi
 timezoneLabel: EAT
@@ -18,9 +18,10 @@ links:
     href: https://www.linkedin.com/in/stephen-salano
     icon: i-devicon-linkedin
 hero:
-  title: Backend Engineer
-  pitch: I design and build Java and Spring Boot backends, from the data model to the deploy.
+  title: Full-stack Engineer
+  pitch: I build complete products, from the data model and payments to the interface and the deploy.
 about:
-  - I'm a backend engineer in Nairobi. Most of my work is Java and Spring Boot on PostgreSQL, and lately Nuxt and TypeScript too.
-  - I'm the Co-founder and CTO of TIZI, a multi-sport academy platform, and its only developer. Before that I was CTO at Axiss Innovators, where I built Psyllabus, a multi-tenant school management system. That's about a year of real product work across three products.
-  - I'm looking for a backend role on a product team, remote in EMEA. I speak English and Kiswahili.
+  - I'm a full-stack engineer in Nairobi, Kenya, with a focus on backend systems and platform architecture. I studied Computer Science at the Catholic University of Eastern Africa.
+  - I'm the Co-founder and CTO of TIZI, where I build the whole platform, payments and operations included. Before that I was CTO at Axiss Innovators and built Psyllabus, a multi-tenant school management SaaS, from the ground up.
+  - Java and Spring Boot are my main tools for production backends, and I move across the stack when the problem needs it. TIZI is Nuxt and TypeScript end to end.
+  - I'm looking for a role on a product team, remote in EMEA. I speak English and Kiswahili.

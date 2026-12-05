@@ -7,10 +7,10 @@ const year = new Date().getFullYear()
 
 <template>
   <footer class="border-t border-default">
-    <div class="mx-auto grid max-w-[56rem] gap-10 px-6 py-16 sm:grid-cols-[1.4fr_1fr_1fr] lg:px-10">
+    <div class="mx-auto grid max-w-(--container-page) gap-10 px-6 py-16 sm:grid-cols-[1.4fr_1fr_1fr] lg:px-10">
       <div class="flex flex-col items-start gap-5">
         <p class="font-display text-h2 text-highlighted">
-          Have a backend role in mind? Let's talk.
+          Have a role in mind? Let's talk.
         </p>
         <UButton
           :to="profile.booking"

@@ -1,6 +1,5 @@
 degrees:
   - title: BSc Computer Science
     school: The Catholic University of Eastern Africa
-certifications:
-  - { title: Oracle Java SE 21 Developer Professional (1Z0-830), issuer: Oracle, status: planned }
-  - { title: Spring Certified Professional, issuer: Broadcom, status: planned }
+    note: My graduation project was Courigistics, a courier platform with live tracking on PostGIS and WebSockets.
+certifications: []

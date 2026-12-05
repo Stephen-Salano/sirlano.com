@@ -11,12 +11,12 @@ defineProps<{ profile: ProfileCollectionItem }>()
       Let's connect
     </h2>
     <p class="mt-3 max-w-md text-toned">
-      I'm open to backend roles on product teams, remote in EMEA. A short email or a 30-minute call both work.
+      I'm open to engineering roles on product teams, remote in EMEA. A short email or a 30-minute call both work.
     </p>
 
     <div class="mt-8 grid w-full gap-3 text-start sm:grid-cols-2">
-      <a :href="mailto(profile.email)" class="group flex items-center gap-4 rounded-lg bg-elevated p-4 transition-colors hover:bg-accented">
-        <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-inverted text-inverted">
+      <a :href="mailto(profile.email)" class="group flex items-center gap-4 bg-elevated p-4 transition-colors hover:bg-accented">
+        <span class="flex size-10 shrink-0 items-center justify-center bg-inverted text-inverted">
           <UIcon name="i-lucide-mail" class="size-5" />
         </span>
         <span class="min-w-0">
@@ -28,8 +28,8 @@ defineProps<{ profile: ProfileCollectionItem }>()
 :href="profile.booking"
 target="_blank"
 rel="noopener"
-class="group flex items-center gap-4 rounded-lg bg-elevated p-4 transition-colors hover:bg-accented">
-        <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-inverted text-inverted">
+class="group flex items-center gap-4 bg-elevated p-4 transition-colors hover:bg-accented">
+        <span class="flex size-10 shrink-0 items-center justify-center bg-inverted text-inverted">
           <UIcon name="i-lucide-calendar" class="size-5" />
         </span>
         <span class="min-w-0">

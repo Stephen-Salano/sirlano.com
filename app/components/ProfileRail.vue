@@ -10,7 +10,7 @@ const time = useLocalTime(props.profile.timezone)
 <template>
   <aside
     aria-label="Profile"
-    class="flex flex-col gap-6 border-b border-default px-6 py-8 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:border-r lg:border-b-0 lg:px-8 lg:py-10"
+    class="flex flex-col gap-6 border-b border-default px-6 py-8 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:border-r lg:border-b-0 lg:px-6 lg:py-6"
   >
     <div class="flex items-center gap-4 lg:flex-col lg:items-start">
       <AppImg
@@ -18,7 +18,7 @@ const time = useLocalTime(props.profile.timezone)
         alt="Stephen Salano"
         :width="96"
         :height="96"
-        class="size-20 rounded-xl object-cover lg:size-24"
+        class="size-20 object-cover lg:size-24"
       />
       <div>
         <p class="font-display text-h3 text-highlighted">

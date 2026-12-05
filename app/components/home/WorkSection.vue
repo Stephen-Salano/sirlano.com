@@ -1,59 +1,81 @@
 <script setup lang="ts">
 import type { ProjectsCollectionItem } from '@nuxt/content'
 
-const props = defineProps<{ projects: ProjectsCollectionItem[] }>()
-const featured = computed(() => props.projects.filter(project => project.featured))
-const others = computed(() => props.projects.filter(project => !project.featured))
+defineProps<{ projects: ProjectsCollectionItem[] }>()
 
 const slugOf = (project: ProjectsCollectionItem) => project.stem.split('/').pop() ?? project.stem
-const linkOf = (project: ProjectsCollectionItem) => project.caseStudy ? `/${project.stem}` : (project.repo ?? project.live)
+const linkOf = (project: ProjectsCollectionItem) => project.caseStudy ? `/${project.stem}` : (project.live ?? project.repo)
+const linkLabel = (project: ProjectsCollectionItem) => project.live ? 'Visit' : project.repo ? 'Code' : undefined
 </script>
 
 <template>
-  <div class="grid gap-5 sm:grid-cols-2">
-    <article v-for="project in featured" :key="project.stem" class="group relative flex flex-col gap-3">
-      <HomeProjectCover :slug="slugOf(project)" :title="project.title" class="transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none" />
-      <div class="flex items-center gap-2 font-mono text-label uppercase text-dimmed">
+  <!-- Pure CSS hover: the whole card is the link (when there is one), the cover zooms and the arrow nudges. -->
+  <div class="grid gap-x-6 gap-y-14 sm:grid-cols-2">
+    <article v-for="project in projects" :key="project.stem" class="project group relative flex flex-col">
+      <div class="overflow-hidden border border-default transition-colors duration-300 group-hover:border-accented">
+        <HomeProjectCover :slug="slugOf(project)" :title="project.title" class="project__cover" />
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center gap-x-2 font-mono text-label uppercase text-dimmed">
         <span :class="project.status === 'live' ? 'text-success' : ''">● {{ statusLabel(project.status) }}</span>
+        <span v-if="project.period">· {{ project.period }}</span>
         <span v-if="project.visibility === 'private'">· Private</span>
       </div>
-      <h3 class="text-h3 font-medium text-highlighted">
+
+      <h3 class="mt-2 flex items-baseline justify-between gap-3 font-display text-h3 text-highlighted">
         <NuxtLink
           v-if="linkOf(project)"
           :to="linkOf(project)"
           :target="project.caseStudy ? undefined : '_blank'"
+          :rel="project.caseStudy ? undefined : 'noopener'"
           class="after:absolute after:inset-0 after:content-['']"
         >
           {{ project.title }}
-          <UIcon name="i-lucide-arrow-up-right" class="size-4 align-middle text-dimmed transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </NuxtLink>
         <span v-else>{{ project.title }}</span>
+        <span v-if="linkLabel(project)" class="flex shrink-0 items-center gap-1 font-sans text-small text-muted transition-colors group-hover:text-highlighted" aria-hidden="true">
+          {{ linkLabel(project) }}
+          <UIcon name="i-lucide-arrow-up-right" class="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+        </span>
       </h3>
-      <p class="text-small text-toned">
+      <p class="mt-1 text-small text-muted">
+        {{ project.role }}
+      </p>
+
+      <p class="mt-3 text-small text-toned">
         {{ project.summary }}
       </p>
-      <p class="text-small text-muted">
-        {{ project.outcome }}
-      </p>
-      <ul class="flex flex-wrap gap-1.5" aria-label="Stack">
-        <li v-for="item in project.stack" :key="item" class="rounded-sm bg-elevated px-2 py-0.5 text-label text-toned">
+      <ul class="mt-3 flex flex-col gap-2 text-small text-toned">
+        <li v-for="line in project.highlights" :key="line" class="relative ps-4 before:absolute before:top-[0.6em] before:left-0 before:size-1.5 before:bg-(--splash) before:content-['']">
+          {{ line }}
+        </li>
+      </ul>
+
+      <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
+        <li v-for="item in project.stack" :key="item" class="border border-default px-2 py-0.5 font-mono text-label text-toned">
           {{ item }}
         </li>
       </ul>
     </article>
   </div>
-
-  <ul class="mt-8 divide-y divide-default border-y border-default">
-    <li v-for="project in others" :key="project.stem" class="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-4">
-      <p class="shrink-0 font-medium text-highlighted sm:w-32">
-        {{ project.title }}
-      </p>
-      <p class="grow text-small text-toned">
-        {{ project.summary }}
-      </p>
-      <p class="shrink-0 font-mono text-label uppercase text-dimmed">
-        {{ statusLabel(project.status) }}
-      </p>
-    </li>
-  </ul>
 </template>
+
+<style scoped>
+.project__cover {
+  transition: transform 500ms var(--ease-out-soft);
+}
+
+.project:hover .project__cover {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project__cover {
+    transition: none;
+  }
+
+  .project:hover .project__cover {
+    transform: none;
+  }
+}
+</style>

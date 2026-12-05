@@ -5,9 +5,10 @@ const { profile } = await useHomeData()
 <template>
   <!--
     Mobile/tablet: header, profile block, page, footer (stacked).
-    Desktop (lg+): the rail spans every row and stays in view (sticky, full height) while the right column scrolls.
+    Desktop (lg+): the rail hugs the left edge at every width and stays in view (sticky, full height) while the right
+    column scrolls. Only the content inside the right column is width-capped and centred.
   -->
-  <div id="top" class="mx-auto flex max-w-[1600px] flex-col lg:grid lg:grid-cols-[var(--container-rail)_minmax(0,1fr)] lg:grid-rows-[auto_1fr_auto]">
+  <div id="top" class="flex flex-col lg:grid lg:grid-cols-[var(--container-rail)_minmax(0,1fr)] lg:grid-rows-[auto_1fr_auto]">
     <SiteHeader :booking="profile.booking" class="lg:col-start-2 lg:row-start-1" />
     <ProfileRail :profile="profile" class="lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:self-start" />
     <main class="min-w-0 lg:col-start-2 lg:row-start-2">
