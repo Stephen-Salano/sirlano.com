@@ -1,10 +1,13 @@
 ---
 title: Why I moved DepSight from OSS Index to OSV.dev
+date: '2026-12-05'
 description: OSS Index started requiring auth and capped the free tier. OSV.dev didn't, but its batch API returns only IDs. Here's the trade and how I made it cheap.
-date: 2026-12-05
-tags: [DepSight4J+, Java, Security]
-project: depsight4j
 draft: true
+project: depsight4j
+tags:
+  - DepSight4J+
+  - Java
+  - Security
 ---
 
 DepSight4J+ takes a `pom.xml`, resolves every transitive dependency, and tells you which ones have known vulnerabilities. The plan said the CVE data would come from Sonatype's OSS Index. By the time I got to that milestone, it came from OSV.dev instead.
@@ -13,11 +16,11 @@ DepSight4J+ takes a `pom.xml`, resolves every transitive dependency, and tells y
 
 While I was planning the JAR size milestone, I looked at OSS Index again. It now required authentication, and the free tier was 500 credits a month. For a tool where one analysis can touch hundreds of dependencies, a few analyses would use it up.
 
-| | OSS Index | OSV.dev |
-|---|---|---|
-| Auth | Required | None |
-| Free tier | 500 credits a month | No credit limit |
-| Batch size | 128 | 1,000 |
+|                | OSS Index                  | OSV.dev                |
+| -------------- | -------------------------- | ---------------------- |
+| Auth           | Required                   | None                   |
+| Free tier      | 500 credits a month        | No credit limit        |
+| Batch size     | 128                        | 1,000                  |
 | Batch response | Full vulnerability details | Vulnerability IDs only |
 
 OSV.dev wins on cost and batch size. The catch is the last row.

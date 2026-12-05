@@ -17,7 +17,7 @@ Nuxt 4.7, Node 26, pnpm, @nuxt/ui v4, Tailwind 4, @nuxt/content v3 + nuxt-studio
 - Staging sets `NUXT_SITE_ENV=staging`, which makes every page noindex
 
 ## Commands
-`pnpm dev` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build`. CI (`.github/workflows/ci.yml`) runs the same four checks.
+`pnpm dev` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` · `pnpm content:check` (after a build). CI (`.github/workflows/ci.yml`) runs all five. Expected build warnings: `docs/build-output.md`
 
 ## Rules
 - TypeScript strict; Zod at boundaries; no `any`/`as`/`!` without a reason comment
@@ -27,5 +27,6 @@ Nuxt 4.7, Node 26, pnpm, @nuxt/ui v4, Tailwind 4, @nuxt/content v3 + nuxt-studio
 - Don't commit or push unless asked; never commit to `main` or `staging` directly
 - Branches: `<type>/<topic>` from `staging` → PR into `staging` (deploys staging.sirlano.com) → PR `staging` → `main` (production, from M7)
 - Paper (design tool) is on a free plan: minimise Paper MCP calls
+- After editing `content/` by hand, run `pnpm build && pnpm content:format` (Studio's format: title first, keys A to Z, defaults written out)
 - No HTML comments in `content/` (Studio drops them and reports a conflict); quote YAML values a schema reads as strings (`period: '2026'`). Draft notes go in `docs/content-review.md`
 - Tests stay light: lint, typecheck, build, a few unit tests for pure logic

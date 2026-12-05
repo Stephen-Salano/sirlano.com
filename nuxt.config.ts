@@ -1,6 +1,4 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { readingMinutes } from './build/content-transform'
-
 // M1 registers every module with the smallest config that boots. Each module is configured properly in its own
 // milestone: tokens and fonts (M2), collections and Studio auth (M3), CSP for Cal.com and Turnstile (M4), OG images,
 // JSON-LD and llms.txt content (M5).
@@ -124,16 +122,6 @@ export default defineNuxtConfig({
     }
   },
 
-  hooks: {
-    // Posts get a reading time while the file is parsed (build, or Studio save). Mermaid is drawn at render time
-    // instead (components/content/ProsePre.vue), so Studio round-trips the plain ```mermaid source.
-    'content:file:afterParse'(ctx) {
-      if (ctx.file.id.startsWith('posts/') && typeof ctx.file.body === 'string') {
-        ctx.content.readingTime = readingMinutes(ctx.file.body)
-      }
-    }
-  },
-
   // Studio commits to staging until M7 (main becomes production then). Secrets arrive at runtime:
   // NUXT_STUDIO_AUTH_GOOGLE_CLIENT_ID/_SECRET/_MODERATORS (my email only), NUXT_STUDIO_AUTH_SESSION_SECRET and
   // NUXT_STUDIO_GIT_GITHUB_TOKEN (fine-grained, this repo, contents read/write). Uploads are committed under public/.
@@ -176,6 +164,9 @@ export default defineNuxtConfig({
     llmsTxt: false,
     llmsFullTxt: false
   },
+  // The sitemap only changes when the site is rebuilt (every Studio publish redeploys), so it's generated at build and
+  // its runtime code is left out of the server.
+  sitemap: { zeroRuntime: true },
   // No OG image template or renderer until M5. Skew protection polls for new builds, which a small static-first site
   // does not need.
   ogImage: { enabled: false },

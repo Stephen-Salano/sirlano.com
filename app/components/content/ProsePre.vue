@@ -10,12 +10,16 @@ const isDiagram = props.language === 'mermaid' && Boolean(props.code)
 const source = (props.code ?? '').trim()
 
 // Drawn on the server only: prerendered pages ship the SVG in their HTML and payload, and the 1.5 MB renderer never
-// reaches the browser. Where there's no payload (Studio's live preview of an unpublished edit), the source shows instead.
+// reaches the browser. A diagram with no SVG in the payload (one you're editing in Studio) shows its source instead.
 const { data: svg } = isDiagram
   ? await useAsyncData(diagramKey(source), async () => {
       if (!import.meta.server) return null
       const { renderMermaidSVG } = await import('beautiful-mermaid')
       return renderMermaidSVG(source, mermaidTheme)
+    }, {
+      // Reuse the server's SVG whenever it's in the payload, not only while hydrating: Studio re-renders the page in
+      // the browser, and an unchanged diagram (same source, same key) should keep its drawing there.
+      getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key]
     })
   : { data: ref<string | null>(null) }
 </script>

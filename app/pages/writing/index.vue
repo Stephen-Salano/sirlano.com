@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The blog list (plan §5, from the Paper "Blogs Page UI inspo"): one row per post, newest first.
 const { data: posts } = await useAsyncData('writing-list', () =>
-  publishedPosts().select('path', 'title', 'description', 'date', 'tags', 'readingTime', 'cover', 'project', 'draft').all())
+  publishedPosts().select('path', 'title', 'description', 'date', 'tags', 'cover', 'project', 'draft').all())
 
 useSeoMeta({
   title: 'Writing',

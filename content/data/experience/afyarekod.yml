@@ -1,13 +1,19 @@
 company: AfyaRekod
-role: Backend Engineer
-location: Westlands, Nairobi
-start: Jul 2022
 end: Dec 2022
-logo: /images/logos/afyarekod.svg
-summary: I joined as an intern and was promoted to backend engineer in my second month, working on AfyaRekod's health information system (HMIS).
 highlights:
   - Helped design the database schema, which improved HMIS query performance.
   - Integrated third-party APIs to share healthcare data between hospitals and patient systems.
   - Built real-time patient data APIs in Java, Kotlin and Spring Boot for the Universal Patient Portal.
-stack: [Java, Kotlin, Spring Boot, Neo4j, PostgreSQL]
+location: Westlands, Nairobi
+logo: /images/logos/afyarekod.svg
+logoOnLight: false
 order: 4
+role: Backend Engineer
+stack:
+  - Java
+  - Kotlin
+  - Spring Boot
+  - Neo4j
+  - PostgreSQL
+start: Jul 2022
+summary: I joined as an intern and was promoted to backend engineer in my second month, working on AfyaRekod's health information system (HMIS).

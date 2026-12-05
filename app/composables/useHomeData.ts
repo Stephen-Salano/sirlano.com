@@ -14,7 +14,7 @@ export async function useHomeData() {
       queryCollection('skills').first(),
       queryCollection('education').first(),
       queryCollection('principles').first(),
-      publishedPosts().select('path', 'title', 'description', 'date', 'tags', 'readingTime', 'cover', 'project', 'draft').limit(3).all()
+      publishedPosts().select('path', 'title', 'description', 'date', 'tags', 'cover', 'project', 'draft').limit(3).all()
     ])
     if (!profile || !skills || !education || !principles) {
       throw createError({ statusCode: 500, statusMessage: 'Site data is missing from content/data' })

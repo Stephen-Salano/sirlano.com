@@ -1,15 +1,16 @@
 <script setup lang="ts">
 // A case study: the project's frontmatter as the header, its body as the story. Only projects with caseStudy: true
-// (and not drafts, outside dev) have a page.
+// (and not drafts, unless useShowDrafts) have a page.
 const route = useRoute()
+const showDrafts = useShowDrafts()
 const path = `/work/${String(route.params.slug)}`
 const { profile } = await useHomeData()
 
-const { data } = await useAsyncData(`case-${path}`, async () => {
+const { data } = await useAsyncData(`case-${path}-${showDrafts}`, async () => {
   const project = await queryCollection('projects').path(path).first()
-  if (!project || !project.caseStudy || (project.draft && !import.meta.dev)) return null
+  if (!project || !project.caseStudy || (project.draft && !showDrafts)) return null
   const slug = path.split('/').pop() ?? ''
-  const posts = await publishedPosts().where('project', '=', slug).select('path', 'title', 'description', 'date', 'tags', 'readingTime', 'cover', 'project', 'draft').all()
+  const posts = await publishedPosts(showDrafts).where('project', '=', slug).select('path', 'title', 'description', 'date', 'tags', 'cover', 'project', 'draft').all()
   return { project, posts, slug }
 })
 if (!data.value) throw createError({ statusCode: 404, statusMessage: 'Case study not found', fatal: true })

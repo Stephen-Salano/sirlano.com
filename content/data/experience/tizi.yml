@@ -1,14 +1,21 @@
 company: TIZI
-role: Co-founder & CTO
-location: Nairobi, Kenya
-start: Sep 2026
 end: Present
-logo: /images/logos/tizi.png
-summary: I co-founded TIZI and build the whole platform myself, a live operations product for sports academies.
 highlights:
   - Took it from idea to a live product at tizi.software, demoed to a prospect academy.
   - Built Paystack payments that settle into each academy's own account, plus invoicing, payment pages and a shop.
   - Built plan and add-on billing, so each academy pays for exactly what it uses.
   - Made failures visible. Stuck or failed background work raises a Sentry alert, and it can be retried from the platform admin.
-stack: [Nuxt, TypeScript, PostgreSQL, Paystack, pg-boss, Sentry]
+location: Nairobi, Kenya
+logo: /images/logos/tizi.png
+logoOnLight: false
 order: 1
+role: Co-founder & CTO
+stack:
+  - Nuxt
+  - TypeScript
+  - PostgreSQL
+  - Paystack
+  - pg-boss
+  - Sentry
+start: Sep 2026
+summary: I co-founded TIZI and build the whole platform myself, a live operations product for sports academies.

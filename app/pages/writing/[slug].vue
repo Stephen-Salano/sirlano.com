@@ -2,13 +2,14 @@
 const route = useRoute()
 const path = `/writing/${String(route.params.slug)}`
 const { profile } = await useHomeData()
+const showDrafts = useShowDrafts()
 
-const { data } = await useAsyncData(`post-${path}`, async () => {
+const { data } = await useAsyncData(`post-${path}-${showDrafts}`, async () => {
   const post = await queryCollection('posts').path(path).first()
-  if (!post || (post.draft && !import.meta.dev)) return null
+  if (!post || (post.draft && !showDrafts)) return null
   const [surround, project] = await Promise.all([
     queryCollectionItemSurroundings('posts', path, { fields: ['description'] })
-      .where('draft', '=', import.meta.dev ? post.draft : false)
+      .where('draft', '=', showDrafts ? post.draft : false)
       .order('date', 'DESC'),
     post.project
       ? queryCollection('projects').path(`/work/${post.project}`).select('path', 'title', 'summary', 'caseStudy').first()
@@ -18,6 +19,7 @@ const { data } = await useAsyncData(`post-${path}`, async () => {
 })
 if (!data.value) throw createError({ statusCode: 404, statusMessage: 'Post not found', fatal: true })
 const { post, newer, older, project } = data.value
+const minutes = readingMinutes(post.body)
 
 useSeoMeta({
   title: post.title,
@@ -47,8 +49,8 @@ useSeoMeta({
       </p>
       <p class="mt-4 text-small text-muted">
         <time :datetime="post.date">{{ formatDate(post.date) }}</time>
-        <template v-if="post.readingTime">
-          · {{ post.readingTime }} min read
+        <template v-if="minutes">
+          · {{ minutes }} min read
         </template>
         <template v-if="project?.caseStudy">
           · <NuxtLink :to="project.path" class="underline hover:text-highlighted">{{ project.title }}</NuxtLink>

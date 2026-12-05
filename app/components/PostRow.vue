@@ -2,7 +2,7 @@
 import type { PostsCollectionItem } from '@nuxt/content'
 
 // One post in a list (/writing, a project's build log): cover, tag, title, excerpt, date · reading time.
-export type PostSummary = Pick<PostsCollectionItem, 'path' | 'title' | 'description' | 'date' | 'tags' | 'readingTime' | 'cover' | 'project' | 'draft'>
+export type PostSummary = Pick<PostsCollectionItem, 'path' | 'title' | 'description' | 'date' | 'tags' | 'cover' | 'project' | 'draft'>
 defineProps<{ post: PostSummary }>()
 </script>
 
@@ -35,9 +35,6 @@ class="size-full object-cover transition-transform duration-500 group-hover:scal
       </p>
       <p class="mt-3 text-small text-muted">
         <time :datetime="post.date">{{ formatDate(post.date) }}</time>
-        <template v-if="post.readingTime">
-          · {{ post.readingTime }} min read
-        </template>
       </p>
     </div>
   </article>

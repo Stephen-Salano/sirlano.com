@@ -2,4 +2,3 @@ degrees:
   - title: BSc Computer Science
     school: The Catholic University of Eastern Africa
     note: My graduation project was Courigistics, a courier platform with live tracking on PostGIS and WebSockets.
-certifications: []
