@@ -58,10 +58,11 @@ export default defineContentConfig({
       })
     }),
 
-    // Data until the case studies get bodies in M3; then a page collection with /work/<slug> routes.
+    // One file per project. The home cards read the frontmatter; a project with caseStudy: true also gets its page at
+    // /work/<slug>, rendered from the body (Problem, My role, Architecture, Key decisions, Trade-offs, Outcome, ...).
     projects: defineCollection({
-      type: 'data',
-      source: 'work/*.md',
+      type: 'page',
+      source: { include: 'work/*.md', prefix: '/work' },
       schema: z.object({
         title: z.string(),
         summary: z.string(),
@@ -75,9 +76,28 @@ export default defineContentConfig({
         repo: z.url().optional(),
         live: z.url().optional(),
         featured: z.boolean().default(false),
-        // A case study exists at /work/<slug> (M3). Until then cards link to the repo, if public.
         caseStudy: z.boolean().default(false),
+        // Unpublished until I've rewritten it: shown in dev and Studio, never in a build.
+        draft: z.boolean().default(false),
         order: z.number().int()
+      })
+    }),
+
+    posts: defineCollection({
+      type: 'page',
+      source: { include: 'writing/*.md', prefix: '/writing' },
+      schema: z.object({
+        title: z.string(),
+        description: z.string(),
+        date: z.iso.date(),
+        updated: z.iso.date().optional(),
+        tags: z.array(z.string()).default([]),
+        // Slug of a project in content/work: the post joins that project's build log.
+        project: z.string().optional(),
+        cover: z.string().startsWith('/').optional(),
+        draft: z.boolean().default(true),
+        // Set by the content:file:afterParse hook (nuxt.config.ts), not written by hand.
+        readingTime: z.number().int().optional()
       })
     }),
 

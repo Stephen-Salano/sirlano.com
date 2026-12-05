@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dateRange, mailto, statusLabel } from '../shared/utils/format'
+import { dateRange, formatDate, mailto, statusLabel } from '../shared/utils/format'
 
 describe('dateRange', () => {
   it('collapses the year when both ends share it', () => {
@@ -26,5 +26,11 @@ describe('mailto', () => {
   })
   it('omits an empty subject', () => {
     expect(mailto('stephen@sirlano.com')).toBe('mailto:stephen@sirlano.com')
+  })
+})
+
+describe('formatDate', () => {
+  it('formats ISO dates in UTC', () => {
+    expect(formatDate('2026-12-05')).toBe('5 Dec 2026')
   })
 })

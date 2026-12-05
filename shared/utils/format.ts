@@ -25,3 +25,8 @@ export function dateRange(start: string, end: string): string {
 export function mailto(email: string, subject?: string): string {
   return subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`
 }
+
+/** "5 Dec 2026" from an ISO date, in UTC so the server and the browser agree. */
+export function formatDate(iso: string): string {
+  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso))
+}

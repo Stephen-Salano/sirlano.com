@@ -1,16 +1,24 @@
 <script setup lang="ts">
-defineProps<{ booking: string }>()
+const props = defineProps<{ booking: string, hasWriting: boolean }>()
 
-// The section the reader is in (set by useActiveSection on the home page) is marked in the nav.
-const active = useState<string>('active-section', () => '')
+// The nav marks where the reader is: on the home page the section in view (useActiveSection), elsewhere the page.
+const route = useRoute()
+const section = useState<string>('active-section', () => '')
+const active = computed(() => {
+  if (route.path === '/') return section.value
+  if (route.path.startsWith('/work/')) return 'work'
+  if (route.path.startsWith('/writing')) return 'writing'
+  return ''
+})
 
-const links = [
-  { label: 'About', id: 'about' },
-  { label: 'Work', id: 'work' },
-  { label: 'Experience', id: 'experience' },
-  { label: 'Skills', id: 'skills' },
-  { label: 'Contact', id: 'connect' }
-]
+// Writing joins the nav once the first post is published.
+const links = computed(() => [
+  { label: 'About', id: 'about', to: '/#about' },
+  { label: 'Work', id: 'work', to: '/#work' },
+  ...(props.hasWriting ? [{ label: 'Writing', id: 'writing', to: '/writing' }] : []),
+  { label: 'Experience', id: 'experience', to: '/#experience' },
+  { label: 'Contact', id: 'connect', to: '/#connect' }
+])
 </script>
 
 <template>
@@ -25,7 +33,7 @@ const links = [
         <ul class="flex items-center gap-1">
           <li v-for="link in links" :key="link.id">
             <NuxtLink
-              :to="`/#${link.id}`"
+              :to="link.to"
               class="nav-link relative px-3 py-2 text-small transition-colors hover:text-highlighted"
               :class="active === link.id ? 'is-active text-highlighted' : 'text-toned'"
               :aria-current="active === link.id ? 'location' : undefined"

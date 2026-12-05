@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { readingMinutes } from './build/content-transform'
+
 // M1 registers every module with the smallest config that boots. Each module is configured properly in its own
 // milestone: tokens and fonts (M2), collections and Studio auth (M3), CSP for Cal.com and Turnstile (M4), OG images,
 // JSON-LD and llms.txt content (M5).
@@ -62,13 +64,20 @@ export default defineNuxtConfig({
   routeRules: {
     // Content pages are static between deploys: render them at build time. Studio (M3) still has a server.
     '/': { prerender: true },
+    '/work/**': { prerender: true },
+    '/writing': { prerender: true },
+    '/writing/**': { prerender: true },
+    '/resume': { prerender: true },
+    '/rss.xml': { prerender: true },
     // Images change only with a new deploy; a week in browsers and on Cloudflare.
     '/images/**': { headers: { 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400' } }
   },
 
   nitro: {
     // Ship .gz and .br next to every static file, so the server never compresses on the fly.
-    compressPublicAssets: true
+    compressPublicAssets: true,
+    // Case studies and posts are found by following links from the home page and /writing.
+    prerender: { crawlLinks: true, routes: ['/', '/writing', '/resume', '/rss.xml'] }
   },
 
   app: {
@@ -102,17 +111,40 @@ export default defineNuxtConfig({
 
   content: {
     // Node's built-in SQLite (node:sqlite), so the Docker image needs no native addon such as better-sqlite3.
-    experimental: { sqliteConnector: 'native' }
+    experimental: { sqliteConnector: 'native' },
+    build: {
+      markdown: {
+        // Shiki at build time. Colour mode sets .light/.dark on <html>, which these dual themes follow.
+        highlight: {
+          theme: { default: 'github-light', dark: 'github-dark' },
+          langs: ['java', 'kotlin', 'ts', 'js', 'vue', 'bash', 'yaml', 'json', 'sql', 'xml', 'http', 'diff']
+        },
+        toc: { depth: 3 }
+      }
+    }
   },
 
-  // Auth (Google, my email only) and the GitHub token arrive at runtime as NUXT_STUDIO_* variables in M3.
+  hooks: {
+    // Posts get a reading time while the file is parsed (build, or Studio save). Mermaid is drawn at render time
+    // instead (components/content/ProsePre.vue), so Studio round-trips the plain ```mermaid source.
+    'content:file:afterParse'(ctx) {
+      if (ctx.file.id.startsWith('posts/') && typeof ctx.file.body === 'string') {
+        ctx.content.readingTime = readingMinutes(ctx.file.body)
+      }
+    }
+  },
+
+  // Studio commits to staging until M7 (main becomes production then). Secrets arrive at runtime:
+  // NUXT_STUDIO_AUTH_GOOGLE_CLIENT_ID/_SECRET/_MODERATORS (my email only), NUXT_STUDIO_AUTH_SESSION_SECRET and
+  // NUXT_STUDIO_GIT_GITHUB_TOKEN (fine-grained, this repo, contents read/write). Uploads are committed under public/.
   studio: {
     repository: {
       provider: 'github',
       owner: 'Stephen-Salano',
       repo: 'sirlano.com',
-      branch: 'main'
-    }
+      branch: 'staging'
+    },
+    git: { commit: { messagePrefix: 'content: ' } }
   },
 
   // nuxt-llms owns /llms.txt and /llms-full.txt (fed by @nuxt/content), so the copy bundled in @nuxtjs/seo is off.
@@ -120,6 +152,9 @@ export default defineNuxtConfig({
     domain: 'https://sirlano.com',
     title: 'Stephen Salano',
     description: 'Full-stack engineer in Nairobi with a backend focus: Java, Spring Boot, Nuxt and PostgreSQL.',
+    // @nuxt/content 3.17's /raw/<path>.md route answers 404 for every page (its `slug.md` route param never arrives),
+    // and the llms.txt links to it break prerendering. Off until fixed; raw markdown per article is an M5 item.
+    contentRawMarkdown: false,
     // Content pages (case studies, writing) join automatically from M3; M5 fills in the rest.
     sections: [
       {
