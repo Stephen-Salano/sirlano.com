@@ -1,0 +1,95 @@
+/*
+ * sirlano.com design tokens: source of truth (no Paper tokens; Paper free = 100 MCP calls/week).
+ * Clean mode values read from Paper "Portfolio V2 design" (get_computed_styles, 2026-12-05).
+ * Tokyo Night values from folke/tokyonight.nvim ("night" style).
+ * In the Nuxt app these move into app/assets/css/main.css under @theme, and components use tokens only (no raw hex).
+ */
+
+:root {
+  /* ---------- Clean mode (light, default) ---------- */
+  --color-bg: #fbf5ef;            /* Paper artboard background */
+  --color-bg-raised: #f4ece3;     /* chips, buttons, cards (from chip fill in design) */
+  --color-bg-inverse: #1a0a06;    /* "Contact Me" / "Download CV" buttons */
+  --color-ink: #1a0a06;           /* headings, primary text */
+  --color-ink-muted: rgb(26 10 6 / 0.6);   /* body text (#1A0A0699) */
+  --color-ink-subtle: rgb(26 10 6 / 0.45); /* meta, dates; check AA at 14px+ */
+  --color-border: rgb(26 10 6 / 0.08);     /* hairline dividers between sections */
+  --color-accent: #e4572e;        /* illustration orange-red; VERIFY with 1 Paper call before build */
+  --color-accent-ink: #ffffff;
+  --color-focus: #e4572e;
+
+  /* Experience logo tiles (company-specific, from design) */
+  --color-tile-blue: #2b4eff;
+  --color-tile-orange: #ff4f00;
+  --color-tile-purple: #7a1fd6;
+
+  /* ---------- Typography ---------- */
+  --font-display: "Habibi", Georgia, serif;   /* headings */
+  --font-sans: "Geist", system-ui, sans-serif; /* body/UI */
+  --font-mono: "JetBrains Mono", ui-monospace, monospace; /* code + Neovim mode */
+
+  /* size / line-height / tracking (from Paper) */
+  --text-display: 40px;   --leading-display: 48px;   --tracking-display: -0.02em; /* hero h1 */
+  --text-h2: 28px;        --leading-h2: 34px;        --tracking-h2: -0.02em;      /* section titles */
+  --text-h3: 18px;        --leading-h3: 23px;        --tracking-h3: -0.02em;      /* role / degree titles */
+  --text-body: 16px;      --leading-body: 22.4px;    --tracking-body: -0.02em;
+  --text-sm: 14px;        --leading-sm: 19.6px;      --tracking-sm: -0.02em;
+  --text-xs: 12px;        --leading-xs: 16px;        --tracking-xs: 0em;          /* chips only */
+
+  /* ---------- Spacing (4px grid) ---------- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
+
+  /* ---------- Layout ---------- */
+  --container-main: 640px;   /* centre column */
+  --container-rail: 312px;   /* left profile rail */
+  --container-prose: 68ch;   /* articles */
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 4px;   /* chips */
+  --radius-md: 8px;   /* buttons */
+  --radius-lg: 12px;  /* cards, photo */
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-wave: 700ms;    /* clean <-> nvim wave transition */
+}
+
+/* ---------- Clean mode, dark variant (warm ink) ---------- */
+:root[data-theme="dark"] {
+  --color-bg: #15100d;
+  --color-bg-raised: #211a16;
+  --color-bg-inverse: #fbf5ef;
+  --color-ink: #f6ede4;
+  --color-ink-muted: rgb(246 237 228 / 0.7);
+  --color-ink-subtle: rgb(246 237 228 / 0.5);
+  --color-border: rgb(246 237 228 / 0.1);
+  --color-accent: #ff7a52;
+}
+
+/* ---------- Neovim mode: Tokyo Night ---------- */
+:root[data-mode="nvim"] {
+  --nv-bg: #1a1b26;
+  --nv-bg-dark: #16161e;
+  --nv-bg-highlight: #292e42;  /* cursorline, selected tree row */
+  --nv-fg: #c0caf5;
+  --nv-fg-dark: #a9b1d6;
+  --nv-comment: #565f89;
+  --nv-gutter: #3b4261;        /* line numbers */
+  --nv-blue: #7aa2f7;          /* ASCII header, menu items */
+  --nv-cyan: #7dcfff;          /* icons, terminal prompt path */
+  --nv-magenta: #bb9af7;       /* footer "loaded N plugins" */
+  --nv-green: #9ece6a;         /* user@host */
+  --nv-yellow: #e0af68;
+  --nv-orange: #ff9e64;        /* menu shortcut keys, Explorer border */
+  --nv-red: #f7768e;
+  --nv-teal: #73daca;          /* TERMINAL / NORMAL mode pill */
+  --nv-border: #27a1b9;
+
+  --font-sans: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-wave: 150ms; }
+}

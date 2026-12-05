@@ -1,0 +1,5 @@
+# Prebuilt binaries arrive as optional dependencies, so these install scripts are not needed.
+allowBuilds:
+  esbuild: false
+  sharp: false
+  vue-demi: false
