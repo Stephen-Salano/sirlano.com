@@ -17,6 +17,7 @@ groups:
   - label: Data
     items:
       - { name: PostgreSQL, icon: i-devicon-postgresql }
+      - { name: Neo4j, icon: i-devicon-neo4j }
       - { name: PostGIS }
       - { name: Neon }
       - { name: Redis, icon: i-devicon-redis }

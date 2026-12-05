@@ -49,6 +49,8 @@ export default defineContentConfig({
         logo: z.string().startsWith('/').optional(),
         // Tile colour token when there is no logo file (Axiss).
         monogram: z.string().max(2).optional(),
+        // A dark mark that needs a light tile in both themes (SportPesa).
+        logoOnLight: z.boolean().default(false),
         summary: z.string(),
         highlights: z.array(z.string()).default([]),
         stack: z.array(z.string()).default([]),

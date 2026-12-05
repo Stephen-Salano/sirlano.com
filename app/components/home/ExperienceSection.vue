@@ -7,8 +7,8 @@ defineProps<{ items: ExperienceCollectionItem[] }>()
 
 <template>
   <ol class="flex flex-col">
-    <li v-for="job in items" :key="job.company" class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4">
-      <div class="size-10 overflow-hidden">
+    <li v-for="(job, index) in items" :key="job.company" class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4">
+      <div class="size-10 overflow-hidden" :class="{ 'bg-cream p-1': job.logoOnLight }">
         <AppImg
           v-if="job.logo && !job.logo.endsWith('.svg')"
           :src="job.logo"
@@ -24,7 +24,7 @@ defineProps<{ items: ExperienceCollectionItem[] }>()
           width="40"
           height="40"
           loading="lazy"
-          class="size-10 object-contain"
+          class="size-full object-contain"
         >
         <span v-else class="flex size-10 items-center justify-center bg-inverted font-display text-h3 text-inverted" aria-hidden="true">{{ job.monogram }}</span>
       </div>
@@ -43,10 +43,11 @@ defineProps<{ items: ExperienceCollectionItem[] }>()
         </p>
       </div>
 
+      <!-- The line joins one job to the next, so the last one has none. -->
       <div class="flex justify-center pt-4 pb-2" aria-hidden="true">
-        <span class="w-px bg-(--ui-border-accented)" />
+        <span v-if="index < items.length - 1" class="w-px bg-(--ui-border-accented)" />
       </div>
-      <div class="min-w-0 pt-4 pb-12">
+      <div class="min-w-0 pt-4" :class="index < items.length - 1 ? 'pb-12' : ''">
         <p class="max-w-prose text-small text-toned">
           {{ job.summary }}
         </p>
@@ -55,7 +56,7 @@ defineProps<{ items: ExperienceCollectionItem[] }>()
             {{ line }}
           </li>
         </ul>
-        <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
+        <ul v-if="job.stack.length" class="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
           <li v-for="item in job.stack" :key="item" class="border border-default px-2 py-0.5 font-mono text-label text-toned">
             {{ item }}
           </li>

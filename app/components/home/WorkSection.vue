@@ -10,7 +10,7 @@ const linkLabel = (project: ProjectsCollectionItem) => project.live ? 'Visit' : 
 
 <template>
   <!-- Pure CSS hover: the whole card is the link (when there is one), the cover zooms and the arrow nudges. -->
-  <div class="grid gap-x-6 gap-y-14 sm:grid-cols-2">
+  <div class="grid gap-x-12 gap-y-20 sm:grid-cols-2">
     <article v-for="project in projects" :key="project.stem" class="project group relative flex flex-col">
       <div class="overflow-hidden border border-default transition-colors duration-300 group-hover:border-accented">
         <HomeProjectCover :slug="slugOf(project)" :title="project.title" class="project__cover" />

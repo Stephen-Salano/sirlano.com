@@ -18,7 +18,7 @@ const links = [
     <!-- [logo]  [nav, centred]  [mode | book a call] -->
     <div class="mx-auto grid h-16 max-w-(--container-page) grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 lg:px-10">
       <NuxtLink to="/" class="justify-self-start" aria-label="Home">
-        <AppLogo :size="28" />
+        <AppLogo :size="36" />
       </NuxtLink>
 
       <nav aria-label="Main" class="hidden md:block">

@@ -8,7 +8,7 @@ highlights:
   - I set up the monitoring too, with Prometheus, Grafana and Loki dashboards and Sentry for errors.
 status: shipped
 visibility: private
-role: CTO, sole backend engineer
+role: CTO & lead engineer, built the backend
 period: Jan to May 2026
 stack: [Java 21, Spring Boot 3.5, PostgreSQL, Redis, RabbitMQ, Flyway, Prometheus, Grafana, Sentry]
 featured: true
