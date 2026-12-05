@@ -27,9 +27,9 @@ The 20% rule applies here too: finishing the last 20% *is* the milestone.
 **Done when:** merging into `staging` deploys a "hello" page over HTTPS on staging, and CI is green.
 
 ## M2: Clean UI
-- [ ] Tokens in `main.css` `@theme`, fonts self-hosted
-- [ ] Rail, header + mode-toggle placeholder, hero, About, Selected work, Experience (the "Proper" look), Education, Certifications, Skills (grouped + icons), Languages, Latest writing, Let's connect
-- [ ] Mobile layout, dark variant
+- [x] Tokens in `main.css` `@theme`, fonts self-hosted (PR, 2026-12-05)
+- [x] Rail, header + mode-toggle placeholder, hero, About, Selected work, Experience (the "Proper" look), Education, Certifications, Skills (grouped + icons), Languages, Latest writing, Let's connect. Hybrid V1/V2 look; Languages is a line in About; Latest writing waits for the first post (M3); How I work added
+- [x] Mobile layout, dark variant
 
 **Done when:** desktop and mobile match the Paper frames, there are no axe errors, and Lighthouse shows 100s on staging.
 

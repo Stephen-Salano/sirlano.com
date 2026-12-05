@@ -19,6 +19,62 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  ui: {
+    // Generate theme CSS only for the components we use (Toast is created through useToast, so it's listed).
+    experimental: { componentDetection: ['Toast'] }
+  },
+
+  // Light (cream) by default; the dark variant follows the visitor's system setting.
+  colorMode: {
+    preference: 'system',
+    fallback: 'light'
+  },
+
+  // Self-hosted at build (/_fonts). Only Geist 400 and Habibi are preloaded: they render the first screen.
+  fonts: {
+    defaults: {
+      subsets: ['latin'],
+      styles: ['normal'],
+      preload: false
+    },
+    families: [
+      { name: 'Geist', weights: [400, 500, 600], preload: { weights: [400] } },
+      { name: 'Habibi', weights: [400], preload: true },
+      { name: 'Geist Mono', weights: [400, 500] }
+    ]
+  },
+
+  // Icons come from the installed @iconify-json sets and render on the server, so no request ever goes to the
+  // Iconify API (CSP, offline, speed). Names live in content YAML, which the client-bundle scanner can't see.
+  icon: {
+    serverBundle: 'local'
+  },
+
+  image: {
+    format: ['avif', 'webp'],
+    // Optimised images change only with a deploy: a week instead of IPX's 60s default.
+    ipx: { maxAge: 604800 }
+  },
+
+  routeRules: {
+    // Content pages are static between deploys: render them at build time. Studio (M3) still has a server.
+    '/': { prerender: true },
+    // Images change only with a new deploy; a week in browsers and on Cloudflare.
+    '/images/**': { headers: { 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400' } }
+  },
+
+  nitro: {
+    // Ship .gz and .br next to every static file, so the server never compresses on the fly.
+    compressPublicAssets: true
+  },
+
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en' },
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/logo-mark.svg' }]
+    }
+  },
+
   // Deployed servers override these at runtime with NUXT_SITE_URL and NUXT_SITE_ENV. The site is indexable only when
   // env is `production`, so staging (NUXT_SITE_ENV=staging) is kept out of search engines.
   site: {

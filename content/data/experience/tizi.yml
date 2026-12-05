@@ -1,0 +1,12 @@
+company: TIZI
+role: Co-founder & CTO
+location: Nairobi, Kenya
+start: Sep 2026
+end: Present
+logo: /images/logos/tizi.png
+summary: I'm the only developer of a live multi-sport academy platform covering enrolment, coach operations and parent services.
+highlights:
+  - Role, team, guardian and subscription access is enforced on the server, for every academy (tenant).
+  - Moved the platform from Supabase to Neon Postgres and Cloudflare R2.
+stack: [Nuxt, TypeScript, Neon Postgres, Cloudflare R2, pg-boss, Sentry]
+order: 1

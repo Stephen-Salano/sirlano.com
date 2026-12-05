@@ -1,0 +1,13 @@
+items:
+  - title: Design before code
+    body: I write the plan first. Milestones with pass/fail exit criteria, and decision records that say "chose X over Y because".
+    evidence: The case studies show the decisions, not just the result.
+  - title: AI as a pair, not a pilot
+    body: AI guides and teaches. I plan, break down and implement. Agents work inside guardrails I wrote, and I review every diff and check library facts against current docs.
+    evidence: This site is built that way, in the open.
+  - title: Verify, don't trust
+    body: CI on every change (lint, typecheck, tests against a real Postgres) and Sentry in production.
+    evidence: TIZI runs on it.
+  - title: Write it down
+    body: Docs live next to the code, and every project gets a write-up.
+    evidence: Writing, from the first post on.

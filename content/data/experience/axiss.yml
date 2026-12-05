@@ -1,0 +1,11 @@
+company: Axiss Innovators
+role: CTO
+location: Nairobi, Kenya
+start: Jan 2026
+end: May 2026
+monogram: A
+summary: Sole backend engineer and technical decision-maker. I built and shipped Psyllabus, a multi-tenant school management SaaS.
+highlights:
+  - The company wound down when the co-founders left.
+stack: [Java, Spring Boot, PostgreSQL, RabbitMQ]
+order: 2
