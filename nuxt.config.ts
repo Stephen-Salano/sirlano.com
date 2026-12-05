@@ -79,6 +79,9 @@ export default defineNuxtConfig({
   },
 
   security: {
+    // Its console/debugger stripping sets esbuild options, which Vite 8 (oxc) ignores with a warning: it never removed
+    // anything here. Off until nuxt-security supports oxc.
+    removeLoggers: false,
     headers: {
       contentSecurityPolicy: {
         // nuxt-security's default plus 'wasm-unsafe-eval': @nuxt/content queries a WebAssembly SQLite in the browser on
@@ -116,7 +119,23 @@ export default defineNuxtConfig({
   llms: {
     domain: 'https://sirlano.com',
     title: 'Stephen Salano',
-    description: 'Full-stack engineer in Nairobi with a backend focus: Java, Spring Boot, Nuxt and PostgreSQL.'
+    description: 'Full-stack engineer in Nairobi with a backend focus: Java, Spring Boot, Nuxt and PostgreSQL.',
+    // Content pages (case studies, writing) join automatically from M3; M5 fills in the rest.
+    sections: [
+      {
+        title: 'Stephen Salano',
+        description: 'Profile, work and contact. Open to remote roles in EMEA.',
+        links: [
+          { title: 'Home', description: 'About, selected work, experience, skills and contact', href: 'https://sirlano.com/' },
+          { title: 'Résumé (PDF)', href: 'https://sirlano.com/resume.pdf' },
+          { title: 'TIZI', description: 'Live operations platform for sports academies (co-founder and CTO)', href: 'https://tizi.software' },
+          { title: 'DepSight4J+', description: 'Open-source Java dependency analysis API', href: 'https://github.com/Stephen-Salano/depsight-api' },
+          { title: 'GitHub', href: 'https://github.com/Stephen-Salano' },
+          { title: 'LinkedIn', href: 'https://www.linkedin.com/in/stephen-salano' },
+          { title: 'Book a call', description: '30-minute intro call', href: 'https://cal.com/stephen-salano/30min' }
+        ]
+      }
+    ]
   },
   aiReady: {
     llmsTxt: false,
