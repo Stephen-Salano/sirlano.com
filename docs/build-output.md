@@ -13,6 +13,13 @@ list, it's new: look at it before merging.
 | `@nuxtjs/og-image: The module is disabled` | OG images are off until M5. | None until M5. |
 | `[@nuxtjs/sitemap] zeroRuntime enabled` | Info: the sitemap is generated at build. | None. |
 
+## Smoke test
+`pnpm smoke` (after a build, also in CI) starts the built server and checks what visitors get against the content
+database: main routes load, published posts are listed and reachable, drafts are 404, the header's Writing link shows
+exactly when a post is published, case studies match their draft flag, and every `/_nuxt` asset the home page uses loads.
+Before changing how drafts, nav or content queries work, build with a post or case study flipped to `draft: false` and
+run it once more.
+
 ## Content checks
 - `pnpm content:check` fails when a file in `content/` isn't in Studio's format (CI runs it after the build). Fix with
   `pnpm content:format`. Studio otherwise shows "This file doesn't match standard Comark syntax" for that file.

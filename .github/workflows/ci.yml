@@ -50,3 +50,7 @@ jobs:
       # Needs the content database the build just filled. Fix locally with `pnpm content:format`.
       - name: Content format
         run: pnpm run content:check
+
+      # Starts the built server and checks what visitors get: pages, nav, drafts hidden, assets loading.
+      - name: Smoke test
+        run: pnpm run smoke
