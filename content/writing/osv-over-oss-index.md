@@ -7,8 +7,6 @@ project: depsight4j
 draft: true
 ---
 
-<!-- DRAFT by Claude from your M7 note ("CVE Enrichment via OSV.dev"). Rewrite in your own words before setting draft: false. -->
-
 DepSight4J+ takes a `pom.xml`, resolves every transitive dependency, and tells you which ones have known vulnerabilities. The plan said the CVE data would come from Sonatype's OSS Index. By the time I got to that milestone, it came from OSV.dev instead.
 
 ## What changed

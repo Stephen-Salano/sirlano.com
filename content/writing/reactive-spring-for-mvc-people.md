@@ -7,8 +7,6 @@ project: depsight4j
 draft: true
 ---
 
-<!-- DRAFT by Claude from your "Reactive Spring Basics" note and DepSight's BfsResolver and AnalysisOrchestrator. Rewrite in your own words before setting draft: false. -->
-
 DepSight4J+ resolves a `pom.xml` by fetching POM files from Maven Central, level by level, until it has the whole dependency tree. That's hundreds of HTTP calls for one analysis. Doing them one at a time with `RestTemplate` would be the obvious first version, and the wrong one.
 
 This is the mental model that got me from "MVC developer" to "comfortable with Reactor".
@@ -92,8 +90,6 @@ return Mono.zip(sizes, vulns).map(tuple -> buildResult(tuple.getT1(), tuple.getT
 `zip` waits for both, then hands you the pair. In MVC terms: two `CompletableFuture`s and `thenCombine`, without the ceremony.
 
 ## Things that tripped me up
-
-<!-- TODO(Stephen): add your own. These are suggestions from the code. -->
 
 - **Nothing happens until something subscribes.** Building a `Mono` chain does no work. Spring subscribes for you when the chain reaches the framework.
 - **Errors are values in the stream.** A failed lookup shouldn't sink a 300-call analysis, so DepSight uses `onErrorResume` per call to turn one failure into "no data" for that item.

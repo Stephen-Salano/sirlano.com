@@ -27,4 +27,5 @@ Nuxt 4.7, Node 26, pnpm, @nuxt/ui v4, Tailwind 4, @nuxt/content v3 + nuxt-studio
 - Don't commit or push unless asked; never commit to `main` or `staging` directly
 - Branches: `<type>/<topic>` from `staging` → PR into `staging` (deploys staging.sirlano.com) → PR `staging` → `main` (production, from M7)
 - Paper (design tool) is on a free plan: minimise Paper MCP calls
+- No HTML comments in `content/` (Studio drops them and reports a conflict); quote YAML values a schema reads as strings (`period: '2026'`). Draft notes go in `docs/content-review.md`
 - Tests stay light: lint, typecheck, build, a few unit tests for pure logic
