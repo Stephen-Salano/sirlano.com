@@ -14,7 +14,8 @@ const sections = [
   { id: 'experience', label: 'Experience', title: 'Experience' },
   { id: 'how-i-work', label: 'Approach', title: 'How I work' },
   { id: 'skills', label: 'Skills', title: 'Skills' },
-  { id: 'education', label: 'Education', title: 'Education' }
+  { id: 'education', label: 'Education', title: 'Education' },
+  { id: 'writing', label: 'Writing', title: 'Latest writing' }
 ] as const
 
 // Marks the current section in the header nav.
@@ -53,6 +54,16 @@ useActiveSection([...sections.map(section => section.id), 'connect'])
 
       <HomeSection v-bind="sections[5]">
         <LazyHomeEducationSection hydrate-never :education="data.education" />
+      </HomeSection>
+
+      <!-- Hidden until the first post is published. -->
+      <HomeSection v-if="data.posts.length" v-bind="sections[6]">
+        <div class="divide-y divide-default border-b border-default">
+          <PostRow v-for="post in data.posts" :key="post.path" :post="post" />
+        </div>
+        <NuxtLink to="/writing" class="mt-6 inline-flex items-center gap-1 text-small text-highlighted hover:underline">
+          All writing <UIcon name="i-lucide-arrow-right" class="size-4" />
+        </NuxtLink>
       </HomeSection>
     </div>
 

@@ -34,10 +34,13 @@ The 20% rule applies here too: finishing the last 20% *is* the milestone.
 **Done when:** desktop and mobile match the Paper frames, there are no axe errors, and Lighthouse shows 100s on staging.
 
 ## M3: Content + Studio
-- [ ] Collections + Zod schemas; `/work`, `/work/[slug]`, `/writing` (blog layout), `/writing/[slug]`, tags, `/about`, `/now`, `/uses`, `/resume`
-- [ ] MDC components: callout, figure, mermaid, decision
-- [ ] Studio: Google OAuth (my email only), fine-grained GitHub token, media uploads
-- [ ] Content: DepSight4J+ and TIZI case studies, 2 posts
+Decided 2026-12-05: build the plan's v1 set only (/about, /now, /uses, tag pages and the /work index wait); Studio commits to
+`staging` until M7, then `main`; I draft case studies and posts as `draft: true`, Stephen rewrites them before they go live;
+Mermaid renders to SVG at build (no diagram JavaScript in the browser).
+- [ ] Collections + Zod schemas; `/work/[slug]`, `/writing` (blog layout), `/writing/[slug]`, `/resume` (HTML), `/rss.xml`
+- [ ] MDC components: callout, figure, mermaid (build-time SVG), decision, tech-stack
+- [ ] Studio: Google OAuth (my email only), fine-grained GitHub token, media uploads, commits to `staging`
+- [ ] Content: DepSight4J+ and TIZI case studies, 2 posts (drafted, then rewritten by me)
 
 **Done when:** I publish a post with an image from `/_studio` and it's live after the auto-deploy.
 
@@ -48,6 +51,7 @@ The 20% rule applies here too: finishing the last 20% *is* the milestone.
 **Done when:** a real message reaches my inbox, the spam paths are rejected, and a test booking works.
 
 ## M5: SEO + AI + analytics
+Note from M3: @nuxt/content's raw markdown route (`/raw/<path>.md`) returned 404 in 3.17, so `llms.contentRawMarkdown` is off. Recheck on upgrade, or serve `/writing/<slug>.md` ourselves.
 - [ ] OG images, JSON-LD, sitemap, robots policy, RSS, llms.txt / llms-full.txt, markdown per post
 - [ ] Umami on Coolify (`stats.sirlano.com`), proxied script
 

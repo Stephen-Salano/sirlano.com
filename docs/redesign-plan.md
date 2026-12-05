@@ -328,7 +328,7 @@ Matches the reference screenshots (LazyVim dashboard, Explorer, terminal split).
 - **Branches:** feature branches → PR into `staging` → PR `staging` → `main`. Nothing is committed to `staging` or `main` directly.
 - **GitHub Actions on PRs and on `staging`/`main`:** `pnpm install --frozen-lockfile`, then `lint`, `typecheck`, `test` (a few unit tests), `build`.
 - **Deploy:** Coolify's GitHub App auto-deploys `staging` to staging.sirlano.com and (from M7) `main` to sirlano.com. Or, to deploy only after green checks, turn off auto-deploy and call Coolify's deploy webhook as the last Actions step.
-- **Studio commits** to `main` trigger the same pipeline, so publishing a post means build + deploy in about 2 minutes. Content then goes straight to production and `staging` falls behind; decide in M3 whether to merge `main` back into `staging` after publishing or point Studio at `staging`.
+- **Studio commits** to `main` trigger the same pipeline, so publishing a post means build + deploy in about 2 minutes. Content then goes straight to production and `staging` falls behind; decided in M3: Studio commits to `staging` until M7, then to `main` once it is production.
 - **Lighthouse:** run Lighthouse CI or PageSpeed Insights manually at milestone sign-off; no CI gate needed.
 
 ## 16. Certifications 2027 (pick 2–3; track in `~/Salano/Me/profile/certifications-2027.md`)

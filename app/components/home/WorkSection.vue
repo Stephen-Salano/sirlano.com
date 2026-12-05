@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import type { ProjectsCollectionItem } from '@nuxt/content'
+import type { ProjectCard } from '~/composables/useHomeData'
 
-defineProps<{ projects: ProjectsCollectionItem[] }>()
+defineProps<{ projects: ProjectCard[] }>()
 
-const slugOf = (project: ProjectsCollectionItem) => project.stem.split('/').pop() ?? project.stem
-const linkOf = (project: ProjectsCollectionItem) => project.caseStudy ? `/${project.stem}` : (project.live ?? project.repo)
-const linkLabel = (project: ProjectsCollectionItem) => project.live ? 'Visit' : project.repo ? 'Code' : undefined
+const slugOf = (project: ProjectCard) => project.stem.split('/').pop() ?? project.stem
+// A case study wins over the live site or repo: it's where the reasoning is. A draft one counts only in dev.
+const hasCaseStudy = (project: ProjectCard) => project.caseStudy && (!project.draft || import.meta.dev)
+const linkOf = (project: ProjectCard) => hasCaseStudy(project) ? project.path : (project.live ?? project.repo)
+const linkLabel = (project: ProjectCard) => hasCaseStudy(project) ? 'Case study' : project.live ? 'Visit' : project.repo ? 'Code' : undefined
 </script>
 
 <template>
@@ -26,8 +28,8 @@ const linkLabel = (project: ProjectsCollectionItem) => project.live ? 'Visit' : 
         <NuxtLink
           v-if="linkOf(project)"
           :to="linkOf(project)"
-          :target="project.caseStudy ? undefined : '_blank'"
-          :rel="project.caseStudy ? undefined : 'noopener'"
+          :target="hasCaseStudy(project) ? undefined : '_blank'"
+          :rel="hasCaseStudy(project) ? undefined : 'noopener'"
           class="after:absolute after:inset-0 after:content-['']"
         >
           {{ project.title }}
