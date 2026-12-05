@@ -17,7 +17,7 @@ Nuxt 4.7, Node 26, pnpm, @nuxt/ui v4, Tailwind 4, @nuxt/content v3 + nuxt-studio
 - Staging sets `NUXT_SITE_ENV=staging`, which makes every page noindex
 
 ## Commands
-`pnpm dev` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` · `pnpm content:check` (after a build). CI (`.github/workflows/ci.yml`) runs all five. Expected build warnings: `docs/build-output.md`
+`pnpm dev` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` · `pnpm content:check` and `pnpm smoke` (both after a build). CI (`.github/workflows/ci.yml`) runs all six. Expected build warnings: `docs/build-output.md`
 
 ## Rules
 - TypeScript strict; Zod at boundaries; no `any`/`as`/`!` without a reason comment

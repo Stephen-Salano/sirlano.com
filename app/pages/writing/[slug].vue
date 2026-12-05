@@ -12,7 +12,7 @@ const { data } = await useAsyncData(`post-${path}-${showDrafts}`, async () => {
       .where('draft', '=', showDrafts ? post.draft : false)
       .order('date', 'DESC'),
     post.project
-      ? queryCollection('projects').path(`/work/${post.project}`).select('path', 'title', 'summary', 'caseStudy').first()
+      ? queryCollection('projects').path(`/work/${post.project}`).select('path', 'title', 'summary', 'caseStudy', 'draft').first()
       : Promise.resolve(null)
   ])
   return { post, newer: surround[0] ?? null, older: surround[1] ?? null, project }
@@ -20,6 +20,9 @@ const { data } = await useAsyncData(`post-${path}-${showDrafts}`, async () => {
 if (!data.value) throw createError({ statusCode: 404, statusMessage: 'Post not found', fatal: true })
 const { post, newer, older, project } = data.value
 const minutes = readingMinutes(post.body)
+// Link to the project's case study only when it can be opened: a link to a draft would 404 for visitors and fail the
+// prerender (the crawler follows every link).
+const caseStudy = project?.caseStudy && (!project.draft || showDrafts) ? project : null
 
 useSeoMeta({
   title: post.title,
@@ -52,8 +55,8 @@ useSeoMeta({
         <template v-if="minutes">
           · {{ minutes }} min read
         </template>
-        <template v-if="project?.caseStudy">
-          · <NuxtLink :to="project.path" class="underline hover:text-highlighted">{{ project.title }}</NuxtLink>
+        <template v-if="caseStudy">
+          · <NuxtLink :to="caseStudy.path" class="underline hover:text-highlighted">{{ caseStudy.title }}</NuxtLink>
         </template>
       </p>
     </header>

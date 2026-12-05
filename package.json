@@ -16,7 +16,8 @@
     "typecheck": "nuxt typecheck",
     "test": "vitest run --passWithNoTests",
     "content:check": "node scripts/content-format.mjs",
-    "content:format": "node scripts/content-format.mjs --write"
+    "content:format": "node scripts/content-format.mjs --write",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@iconify-json/devicon": "^1.2.88",
