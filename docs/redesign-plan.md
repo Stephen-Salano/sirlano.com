@@ -79,6 +79,12 @@ The career is early, so the **home page carries most of the site**. Separate pag
 
 ## 5. Clean mode UI
 
+> **Direction (decided 2026-12-05): hybrid.** V1's structure ("Full Desktop/Mobile Layout": sticky rail + recruiter-question sections) dressed in V2's visual language ("Version 2 Full Desktop/Tablet/Mobile"): Geist Mono tag labels, a scroll-tracking timeline spine with section dots, soft raised cards, large project cards, numbered How I work cards, the V2 footer. V2's freelancer parts are out: logo wall, stats, services, pricing, testimonials, FAQ, budget fields.
+> - **Rail:** sticky on desktop (only the main column scrolls); collapses to a top profile block below ~1024px. Photo, name, role, blurb (no signature), Nairobi + live local time (EAT), "Open to remote roles" with a pulsing availability dot, GitHub + LinkedIn, Download CV, email with copy button + toast.
+> - **Motion:** staged hero fade-up on load; sections fade up once on entering view; the spine line fills with scroll (CSS scroll-driven animation, JS fallback); subtle hover lift/arrow nudge; the logo cursor blinks on hover. Transform/opacity only; reduced motion turns it all off.
+> - **Colour:** ink + cream, plus `--color-splash` for the active spine dot, progress line and selection only.
+> - **Email:** stephen@sirlano.com. **TIZI title:** Co-founder & CTO.
+
 Based on Paper "Portfolio V2 design":
 - **Values read from the file:** bg `#FBF5EF`, ink `#1A0A06`, muted text: `#1A0A06` at 60%. Habibi 40/48 for display, 18/23 for role titles; Geist 16/22.4 for body, 14/19.6 for small text. All at -0.02em.
 

@@ -19,6 +19,9 @@
   --color-accent: var(--color-ink);
   --color-accent-ink: var(--color-bg);
   --color-focus: var(--color-ink);
+  /* The one splash of colour (sampled from the Blush illustration in Paper, 2026-12-05). Graphics only: the active
+     timeline dot, the scroll progress line, text selection. ~3.4:1 on cream, so never body text. */
+  --color-splash: #e35638;
 
   /* Experience logo tiles (company-specific, from design) */
   --color-tile-blue: #2b4eff;
@@ -69,6 +72,7 @@
   --color-border: rgb(246 237 228 / 0.1);
   --color-accent: var(--color-ink);
   --color-focus: var(--color-ink);
+  --color-splash: #ff7a52;
 }
 
 /* ---------- Neovim mode: Tokyo Night ---------- */
