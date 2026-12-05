@@ -1,19 +1,20 @@
 <script setup lang="ts">
-// Rendered by the content:file:afterParse hook from a ```mermaid block: the SVG is built at build time (our own
-// renderer output, not user input), so no diagram library reaches the browser. The source stays readable below it.
-defineProps<{ svg: string, source: string }>()
+// The diagram from a ```mermaid block (see ProsePre.vue). If it can't be drawn, the source shows instead.
+defineProps<{ svg?: string, source: string }>()
 </script>
 
 <template>
   <!-- eslint-disable vue/no-v-html -->
   <figure class="my-8">
-    <!-- v-html is safe here: the SVG is our own build-time output (build/content-transform.ts), never user input. -->
+    <!-- v-html is safe here: the SVG comes from our own renderer (beautiful-mermaid) and our own markdown, never from visitors. -->
     <div
-class="mermaid-diagram overflow-x-auto border border-default bg-elevated p-4"
-role="img"
-:aria-label="`Diagram: ${source.split('\n')[0]}`"
-v-html="svg" />
-    <details class="mt-2 text-small text-muted">
+      v-if="svg"
+      class="mermaid-diagram overflow-x-auto border border-default bg-elevated p-4"
+      role="img"
+      :aria-label="`Diagram: ${source.split('\n')[0]}`"
+      v-html="svg"
+    />
+    <details :open="!svg" class="mt-2 text-small text-muted">
       <summary class="cursor-pointer font-mono text-label uppercase">
         Diagram source
       </summary>

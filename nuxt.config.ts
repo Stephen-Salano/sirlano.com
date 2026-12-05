@@ -1,5 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { readingMinutes, renderMermaidBlocks, type MinimarkNode } from './build/content-transform'
+import { readingMinutes } from './build/content-transform'
 
 // M1 registers every module with the smallest config that boots. Each module is configured properly in its own
 // milestone: tokens and fonts (M2), collections and Studio auth (M3), CSP for Cal.com and Turnstile (M4), OG images,
@@ -125,13 +125,9 @@ export default defineNuxtConfig({
   },
 
   hooks: {
-    // Mermaid becomes inline SVG and posts get a reading time, both while the file is parsed (build, or Studio save).
+    // Posts get a reading time while the file is parsed (build, or Studio save). Mermaid is drawn at render time
+    // instead (components/content/ProsePre.vue), so Studio round-trips the plain ```mermaid source.
     'content:file:afterParse'(ctx) {
-      const body: unknown = ctx.content.body
-      if (body && typeof body === 'object' && 'value' in body && Array.isArray(body.value)) {
-        // Minimark nodes, as @nuxt/content stores them; checked as an array above.
-        body.value = renderMermaidBlocks(body.value as MinimarkNode[])
-      }
       if (ctx.file.id.startsWith('posts/') && typeof ctx.file.body === 'string') {
         ctx.content.readingTime = readingMinutes(ctx.file.body)
       }

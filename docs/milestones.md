@@ -38,7 +38,7 @@ Decided 2026-12-05: build the plan's v1 set only (/about, /now, /uses, tag pages
 `staging` until M7, then `main`; I draft case studies and posts as `draft: true`, Stephen rewrites them before they go live;
 Mermaid renders to SVG at build (no diagram JavaScript in the browser).
 - [ ] Collections + Zod schemas; `/work/[slug]`, `/writing` (blog layout), `/writing/[slug]`, `/resume` (HTML), `/rss.xml`
-- [ ] MDC components: callout, figure, mermaid (build-time SVG), decision, tech-stack
+- [ ] MDC components: callout, figure, mermaid (SVG drawn on the server and prerendered; markdown keeps the plain fence so Studio round-trips it), decision, tech-stack
 - [ ] Studio: Google OAuth (my email only), fine-grained GitHub token, media uploads, commits to `staging`
 - [ ] Content: DepSight4J+ and TIZI case studies, 2 posts (drafted, then rewritten by me)
 
