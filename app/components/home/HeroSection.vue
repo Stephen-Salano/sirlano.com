@@ -54,12 +54,26 @@ const title = computed(() => props.profile.hero.title)
 </template>
 
 <style scoped>
+/*
+ * Typing, composited: the word is always full width, and a cover in the page colour slides off it to the right in
+ * one step per character (transform only, so it runs off the main thread). The cover's left edge is the moving caret.
+ * Once typed, the cover is clipped away and the resting caret starts to blink.
+ */
 .typed {
+  position: relative;
   display: inline-block;
   overflow: hidden;
   white-space: nowrap;
   vertical-align: bottom;
-  width: calc(var(--chars) * 1ch);
+}
+
+.typed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ui-bg);
+  border-left: 0.08em solid var(--splash);
+  transform: translateX(100%);
   animation: type 1.6s steps(var(--chars)) 0.5s both;
 }
 
@@ -70,24 +84,36 @@ const title = computed(() => props.profile.hero.title)
   margin-inline: 0.04em;
   vertical-align: -0.12em;
   background: var(--splash);
-  animation: caret 1s steps(1) infinite;
+  /* Hidden while the cover's edge is the caret; blinks from 2.1s (on for the first half of each second). */
+  opacity: 0;
+  animation: caret 1s steps(1) 2.1s infinite;
 }
 
 @keyframes type {
   from {
-    width: 0;
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
   }
 }
 
 @keyframes caret {
+  0% {
+    opacity: 1;
+  }
   50% {
     opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .typed,
+  .typed::after {
+    display: none;
+  }
+
   .caret {
+    opacity: 1;
     animation: none;
   }
 }
