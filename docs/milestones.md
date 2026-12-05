@@ -1,0 +1,75 @@
+# sirlano.com v2: Milestones
+
+Each milestone passes or fails as a whole. Don't start the next one until the "Done when" line is true.
+The 20% rule applies here too: finishing the last 20% *is* the milestone.
+
+## M0: Foundations (no code)
+- [x] Create `~/Salano/{Me,portfolio}` (2026-12-05)
+- [x] Plan + tokens (`docs/redesign-plan.md`, `docs/design/tokens.css`)
+- [ ] Answer `~/Salano/Me/profile/open-questions.md`, then write `Me/profile/profile.md`
+- [ ] Logo SVG (mark + wordmark) in `Me/Assets/Logo/`
+- [x] Blush illustrations of me → `Me/Assets/Illustrations/` (2026-12-05)
+- [x] Company logos (TIZI, AfyaRekod, Paystack) + devicon SVGs → `Me/Assets/` (2026-12-05)
+- [x] Tmuxinator config `~/.config/tmuxinator/portfolio.yml` (2026-12-05)
+- [ ] Final photo cropped square → `Me/Assets/Photos/`
+- [ ] Verify `--color-accent` against the Paper illustration (1 MCP call)
+- [ ] Cal.com event slug (e.g. `cal.com/<user>/30min`)
+
+**Done when:** all assets are in `Me/brand/` and every open question has an answer.
+
+## M1: Scaffold + deploy pipeline
+- [ ] `pnpm create nuxt@latest` (Nuxt 4.7.x) in `~/Salano/portfolio`, Node 26, pnpm
+- [ ] Modules: @nuxt/ui, @nuxt/content, nuxt-studio, @nuxt/image, @nuxt/fonts, @nuxt/icon, @nuxtjs/seo, nuxt-security, nuxt-llms (check each on its official docs first)
+- [ ] AGENTS.md + CLAUDE.md symlink, ESLint (Tizi style), `.editorconfig`, `.env.example`
+- [ ] Dockerfile (`node:26-slim`, multi-stage, healthcheck); GitHub repo; Actions: lint → typecheck → build
+- [ ] Coolify app on a staging subdomain, auto-deploy from `main`
+
+**Done when:** pushing to `main` deploys a "hello" page over HTTPS on staging, and CI is green.
+
+## M2: Clean UI
+- [ ] Tokens in `main.css` `@theme`, fonts self-hosted
+- [ ] Rail, header + mode-toggle placeholder, hero, About, Selected work, Experience (the "Proper" look), Education, Certifications, Skills (grouped + icons), Languages, Latest writing, Let's connect
+- [ ] Mobile layout, dark variant
+
+**Done when:** desktop and mobile match the Paper frames, there are no axe errors, and Lighthouse shows 100s on staging.
+
+## M3: Content + Studio
+- [ ] Collections + Zod schemas; `/work`, `/work/[slug]`, `/writing` (blog layout), `/writing/[slug]`, tags, `/about`, `/now`, `/uses`, `/resume`
+- [ ] MDC components: callout, figure, mermaid, decision
+- [ ] Studio: Google OAuth (my email only), fine-grained GitHub token, media uploads
+- [ ] Content: DepSight4J+ and TIZI case studies, 2 posts
+
+**Done when:** I publish a post with an image from `/_studio` and it's live after the auto-deploy.
+
+## M4: Contact + booking
+- [ ] `/api/contact`: Zod, escaped HTML, honeypot, Turnstile, rate limit, Resend SMTP
+- [ ] Cal.com facade on `/contact` + the "Book a call" card
+
+**Done when:** a real message reaches my inbox, the spam paths are rejected, and a test booking works.
+
+## M5: SEO + AI + analytics
+- [ ] OG images, JSON-LD, sitemap, robots policy, RSS, llms.txt / llms-full.txt, markdown per post
+- [ ] Umami on Coolify (`stats.sirlano.com`), proxied script
+
+**Done when:** WhatsApp, X and LinkedIn show the logo card, Rich Results passes, and Umami records visits.
+
+## M6: Neovim mode
+- [ ] Toggle + cookie + wave transition
+- [ ] Dashboard (ASCII SALANO), buffer view, Explorer, statusline, bufferline, which-key, terminal
+- [ ] Unit tests: terminal command parser, keymap dispatcher
+
+**Done when:** every keymap in `redesign-plan.md` §10 works, reduced motion is respected, and clean-mode Lighthouse is unchanged.
+
+## M7: Launch
+- [ ] DNS → Coolify behind Cloudflare; `www` → apex 301; old paths 301
+- [ ] Retire `api.sirlano.com` + the old React build
+- [ ] Search Console + Bing (sitemaps), IndexNow; update the GitHub/LinkedIn links
+
+**Done when:** sirlano.com is live, every URL returns 200, and Search Console is verified.
+
+## M8: Ongoing
+- One post every 2 weeks
+- Psyllabus + Courigistics case studies
+- Keep `/now` current
+- Certification badges as they're earned
+- Optional: a newsletter (Resend audiences)

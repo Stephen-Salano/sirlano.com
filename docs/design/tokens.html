@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sirlano.com tokens preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Habibi&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--text-body); line-height: var(--leading-body); letter-spacing: var(--tracking-body); }
+  main { max-width: 960px; margin: 0 auto; padding: var(--space-16) var(--space-6); display: grid; gap: var(--space-16); }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; }
+  h1 { font-size: var(--text-display); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
+  h2 { font-size: var(--text-h2); line-height: var(--leading-h2); letter-spacing: var(--tracking-h2); margin-bottom: var(--space-6); }
+  h3 { font-size: var(--text-h3); line-height: var(--leading-h3); letter-spacing: var(--tracking-h3); }
+  .muted { color: var(--color-ink-muted); } .subtle { color: var(--color-ink-subtle); font-size: var(--text-sm); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-4); }
+  .sw { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border); font-size: var(--text-sm); }
+  .sw div:first-child { height: 64px; } .sw div:last-child { padding: var(--space-2) var(--space-3); background: var(--color-bg); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .chip { background: var(--color-bg-raised); border-radius: var(--radius-sm); padding: 4px 8px; font-size: var(--text-xs); }
+  .btn { display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border-radius: var(--radius-md); font: 500 var(--text-sm)/1 var(--font-sans); border: 0; }
+  .btn-dark { background: var(--color-bg-inverse); color: var(--color-bg); } .btn-soft { background: var(--color-bg-raised); color: var(--color-ink); }
+  .nv { background: var(--nv-bg); color: var(--nv-fg); font-family: var(--font-mono); border-radius: var(--radius-lg); padding: var(--space-8); font-size: 14px; line-height: 20px; }
+  .nv pre { margin: 0; color: var(--nv-blue); font-size: 12px; line-height: 13px; }
+  .nv .row { display: flex; justify-content: space-between; max-width: 420px; color: var(--nv-blue); } .nv .row b { color: var(--nv-orange); font-weight: 400; }
+  .nv .foot { color: var(--nv-magenta); margin-top: var(--space-4); }
+  .nv .status { margin-top: var(--space-6); display: flex; gap: 8px; align-items: center; background: var(--nv-bg-dark); padding: 2px 0; }
+  .nv .mode { background: var(--nv-teal); color: var(--nv-bg); padding: 0 8px; }
+  .nv .ok { color: var(--nv-green); } .nv .path { color: var(--nv-cyan); }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <p class="subtle">Typography: Habibi display, Geist body</p>
+    <h1>Backend Engineer</h1>
+    <p class="muted">I build reliable backend systems in Java and Spring Boot, and I write about the decisions behind them.</p>
+    <h2>Experience</h2>
+    <h3>Co-founder &amp; CTO</h3>
+    <p class="subtle">TIZI · 2026 to present</p>
+  </section>
+
+  <section>
+    <h2>Clean palette</h2>
+    <div class="swatches" id="clean"></div>
+  </section>
+
+  <section>
+    <h2>Components</h2>
+    <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">Nuxt</span></div>
+    <p><button class="btn btn-dark">Contact me</button> <button class="btn btn-soft">View work →</button></p>
+  </section>
+
+  <section data-mode="nvim">
+    <h2>Neovim mode (Tokyo Night)</h2>
+    <div class="nv" style="--nv-bg:#1a1b26;--nv-bg-dark:#16161e;--nv-fg:#c0caf5;--nv-blue:#7aa2f7;--nv-cyan:#7dcfff;--nv-magenta:#bb9af7;--nv-green:#9ece6a;--nv-orange:#ff9e64;--nv-teal:#73daca">
+<pre>
+███████╗ █████╗ ██╗      █████╗ ███╗   ██╗ ██████╗
+██╔════╝██╔══██╗██║     ██╔══██╗████╗  ██║██╔═══██╗
+███████╗███████║██║     ███████║██╔██╗ ██║██║   ██║
+╚════██║██╔══██║██║     ██╔══██║██║╚██╗██║██║   ██║
+███████║██║  ██║███████╗██║  ██║██║ ╚████║╚██████╔╝
+╚══════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝
+</pre>
+      <br>
+      <div class="row"><span>  Work</span><b>w</b></div>
+      <div class="row"><span>  Writing</span><b>p</b></div>
+      <div class="row"><span>  CV</span><b>c</b></div>
+      <div class="row"><span>  Book a call</span><b>b</b></div>
+      <div class="row"><span>  Terminal</span><b>t</b></div>
+      <div class="row"><span>  Quit to clean mode</span><b>q</b></div>
+      <div class="foot">⚡ sirlano.com loaded 4/4 projects in 13.37ms</div>
+      <div class="status"><span class="mode">NORMAL</span><span> main</span><span class="path">~/salano/home.md</span></div>
+      <div><span class="ok">salano@sirlano</span>:<span class="path">~</span>$ whoami</div>
+    </div>
+  </section>
+</main>
+<script>
+  const names = ['--color-bg','--color-bg-raised','--color-bg-inverse','--color-ink','--color-ink-muted','--color-border','--color-accent','--color-tile-blue','--color-tile-orange','--color-tile-purple'];
+  const cs = getComputedStyle(document.documentElement);
+  document.getElementById('clean').innerHTML = names.map(n => `<div class="sw"><div style="background:var(${n})"></div><div>${n.replace('--color-','')}<br><span class="subtle">${cs.getPropertyValue(n).trim()}</span></div></div>`).join('');
+</script>
+</body>
+</html>
