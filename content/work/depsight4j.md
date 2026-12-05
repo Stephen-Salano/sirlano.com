@@ -8,7 +8,7 @@ highlights:
 status: in-progress
 visibility: public
 role: Solo, open source
-period: 2026
+period: '2026'
 stack: [Java 21, Spring Boot 4, PostgreSQL, Flyway, WebClient, MapStruct]
 repo: https://github.com/Stephen-Salano/depsight-api
 featured: true
@@ -16,8 +16,6 @@ caseStudy: true
 draft: true
 order: 2
 ---
-
-<!-- DRAFT by Claude from the vault notes (M6, M7, PRD) and the repo README. Rewrite in your own words before setting draft: false. -->
 
 ## The problem
 
@@ -49,7 +47,6 @@ Each level of the tree fetches POMs from Maven Central with WebClient, in parall
 ## Key decisions
 
 ::decision{chose="breadth-first resolution with a depth cap" over="unbounded recursion"}
-<!-- TODO(Stephen): this reason is my inference from the code, not from your notes. Replace with your actual reason. -->
 Maven's own rule for picking a version is "nearest wins", which is a breadth-first idea, and a cap of 6 levels keeps a pathological tree from running forever. Cycles are cut by the visited set.
 ::
 
@@ -82,8 +79,6 @@ Phase 1 is complete: `pom.xml` parsing with parent BOM imports, transitive resol
 - **Decide the response shape early.** I kept the resolver's tree type topology-only and built the API response in a separate type, so each milestone could add fields without touching resolution.
 
 ## What's next
-
-<!-- TODO(Stephen): confirm order and timing. -->
 
 - Caching, so repeated analyses of the same coordinates skip the network.
 - Single-dependency search and an analytics dashboard.

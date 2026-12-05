@@ -18,8 +18,6 @@ draft: true
 order: 1
 ---
 
-<!-- DRAFT by Claude from the TIZI repo docs (PRODUCT, architecture, payments, background jobs). The codebase is confidential: keep this at the level of architecture and decisions, with no table names, schema or code. Rewrite in your own words before setting draft: false. -->
-
 ## The problem
 
 Youth sports academies often run on spreadsheets and WhatsApp groups. Fees, attendance and match results live in different places, and parents see only what someone remembers to send them.
@@ -50,7 +48,6 @@ graph LR
 ## Key decisions
 
 ::decision{chose="one Nuxt application" over="separate services"}
-<!-- TODO(Stephen): confirm the reason in your words. -->
 One codebase, one deploy and one database is what a single developer can build, run and debug quickly. The boundaries that matter, tenancy and roles, live in the server code, not in network hops.
 ::
 
@@ -85,8 +82,5 @@ TIZI is live at tizi.software and has been demoed to a prospect academy. Academi
 
 ## Lessons
 
-<!-- TODO(Stephen): your lessons. Candidates from the docs: confirming with Paystack before writing; moving off Supabase to self-hosted auth on plain Postgres. -->
-
 ## What's next
 
-<!-- TODO(Stephen): from the roadmap, what you're happy to say publicly. -->
