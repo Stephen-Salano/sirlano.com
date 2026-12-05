@@ -22,9 +22,9 @@ The 20% rule applies here too: finishing the last 20% *is* the milestone.
 - [ ] Modules: @nuxt/ui, @nuxt/content, nuxt-studio, @nuxt/image, @nuxt/fonts, @nuxt/icon, @nuxtjs/seo, nuxt-security, nuxt-llms (check each on its official docs first)
 - [ ] AGENTS.md + CLAUDE.md symlink, ESLint (Tizi style), `.editorconfig`, `.env.example`
 - [ ] Dockerfile (`node:26-slim`, multi-stage, healthcheck); GitHub repo; Actions: lint → typecheck → build
-- [ ] Coolify app on a staging subdomain, auto-deploy from `main`
+- [ ] Coolify app on staging.sirlano.com, auto-deploy from the `staging` branch
 
-**Done when:** pushing to `main` deploys a "hello" page over HTTPS on staging, and CI is green.
+**Done when:** merging into `staging` deploys a "hello" page over HTTPS on staging, and CI is green.
 
 ## M2: Clean UI
 - [ ] Tokens in `main.css` `@theme`, fonts self-hosted

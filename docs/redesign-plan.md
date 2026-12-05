@@ -34,7 +34,7 @@ Remote backend applications start in 2027 (Java/Spring, EMEA, Kenya-eligible). T
 | Neovim mode | Built from the two reference screenshots (`design/nvim-*.png`, also the "Neovims" frame in Paper) |
 | Blog layout | Adapted from Paper frame "Blogs Page UI inspo" (§5) |
 | Tests | Minimal: lint, typecheck, build, plus a few unit tests for pure logic. No large Tizi-style test suite |
-| CI/CD | GitHub Actions checks, then Coolify auto-deploys `main` |
+| CI/CD | GitHub Actions checks; Coolify auto-deploys `staging` to staging.sirlano.com and `main` to production |
 
 Version facts were checked on 2026-12-05 with `npm view`: nuxt 4.7.1, @nuxt/content 3.17.0, nuxt-studio 1.8.2, @nuxt/ui 4.13.1. Context7 can be stale, so confirm module APIs on each module's official docs or GitHub before using them.
 
@@ -319,9 +319,10 @@ Matches the reference screenshots (LazyVim dashboard, Explorer, terminal split).
 
 ## 15. CI/CD (light)
 
-- **GitHub Actions on PRs and `main`:** `pnpm install --frozen-lockfile`, then `lint`, `typecheck`, `test` (a few unit tests), `build`.
-- **Deploy:** on `main`, Coolify's GitHub App auto-deploys. Or, to deploy only after green checks, turn off auto-deploy and call Coolify's deploy webhook as the last Actions step.
-- **Studio commits** to `main` trigger the same pipeline, so publishing a post means build + deploy in about 2 minutes.
+- **Branches:** feature branches → PR into `staging` → PR `staging` → `main`. Nothing is committed to `staging` or `main` directly.
+- **GitHub Actions on PRs and on `staging`/`main`:** `pnpm install --frozen-lockfile`, then `lint`, `typecheck`, `test` (a few unit tests), `build`.
+- **Deploy:** Coolify's GitHub App auto-deploys `staging` to staging.sirlano.com and (from M7) `main` to sirlano.com. Or, to deploy only after green checks, turn off auto-deploy and call Coolify's deploy webhook as the last Actions step.
+- **Studio commits** to `main` trigger the same pipeline, so publishing a post means build + deploy in about 2 minutes. Content then goes straight to production and `staging` falls behind; decide in M3 whether to merge `main` back into `staging` after publishing or point Studio at `staging`.
 - **Lighthouse:** run Lighthouse CI or PageSpeed Insights manually at milestone sign-off; no CI gate needed.
 
 ## 16. Certifications 2027 (pick 2–3; track in `~/Salano/Me/profile/certifications-2027.md`)

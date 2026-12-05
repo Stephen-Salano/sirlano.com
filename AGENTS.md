@@ -24,6 +24,7 @@ Nuxt 4.7, Node 26, pnpm, @nuxt/ui v4, Tailwind 4, @nuxt/content v3 + nuxt-studio
 - Check module APIs on official docs/GitHub (Context7 can be stale) before use
 - Copy rules: first person, short, no em dashes, no "3+ years"/"extensive"/"passion", no user claims for TIZI/Psyllabus
 - Never write `.env*` (the one exception: `.env.example`, names with blank values only), never commit secrets or `~/Salano/Me/documents/`
-- Don't commit or push unless asked; never commit to `main` directly
+- Don't commit or push unless asked; never commit to `main` or `staging` directly
+- Branches: `<type>/<topic>` from `staging` → PR into `staging` (deploys staging.sirlano.com) → PR `staging` → `main` (production, from M7)
 - Paper (design tool) is on a free plan: minimise Paper MCP calls
 - Tests stay light: lint, typecheck, build, a few unit tests for pure logic
