@@ -1,10 +1,13 @@
 ---
 title: Reactive Spring for people who think in MVC
+date: '2026-12-05'
 description: I learned Reactor while building DepSight4J+'s dependency resolver. If you already know Spring MVC and Java Streams, you know more of it than you think.
-date: 2026-12-05
-tags: [Spring, Reactor, Java]
-project: depsight4j
 draft: true
+project: depsight4j
+tags:
+  - Spring
+  - Reactor
+  - Java
 ---
 
 DepSight4J+ resolves a `pom.xml` by fetching POM files from Maven Central, level by level, until it has the whole dependency tree. That's hundreds of HTTP calls for one analysis. Doing them one at a time with `RestTemplate` would be the obvious first version, and the wrong one.

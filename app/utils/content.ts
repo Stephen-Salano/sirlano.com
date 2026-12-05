@@ -1,6 +1,6 @@
-// Posts that may be shown: drafts only appear in `pnpm dev` (and in Studio's preview), never in a build.
-export function publishedPosts() {
+// Posts that may be listed, newest first. Drafts only with showDrafts (see useShowDrafts).
+export function publishedPosts(showDrafts = false) {
   const query = queryCollection('posts').order('date', 'DESC')
-  return import.meta.dev ? query : query.where('draft', '=', false)
+  return showDrafts ? query : query.where('draft', '=', false)
 }
 

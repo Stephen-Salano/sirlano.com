@@ -45,3 +45,8 @@ jobs:
 
       - name: Build
         run: pnpm run build
+
+      # Content files must stay in Studio's format, or Studio flags them ("doesn't match standard Comark syntax").
+      # Needs the content database the build just filled. Fix locally with `pnpm content:format`.
+      - name: Content format
+        run: pnpm run content:check

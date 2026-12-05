@@ -1,14 +1,21 @@
 company: Axiss Innovators
-role: CTO & Lead Engineer
-location: Nairobi, Kenya
-start: Jan 2026
 end: May 2026
-monogram: A
-summary: I led engineering on a team of three, setting the technical direction and working with a dedicated frontend developer. I built the Psyllabus backend from the ground up and shipped it.
 highlights:
   - Designed subdomain-based multi-tenancy, so every school's data stays isolated.
   - Built every service, from academics, grading and attendance to fees, messaging, AI insights and audit logs.
   - Ran it with Prometheus, Grafana and Loki dashboards and Sentry alerts.
   - The company wound down when the co-founders left.
-stack: [Java, Spring Boot, PostgreSQL, Redis, RabbitMQ, Grafana]
+location: Nairobi, Kenya
+logoOnLight: false
+monogram: A
 order: 2
+role: CTO & Lead Engineer
+stack:
+  - Java
+  - Spring Boot
+  - PostgreSQL
+  - Redis
+  - RabbitMQ
+  - Grafana
+start: Jan 2026
+summary: I led engineering on a team of three, setting the technical direction and working with a dedicated frontend developer. I built the Psyllabus backend from the ground up and shipped it.

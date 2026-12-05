@@ -65,6 +65,7 @@ Note from M3: @nuxt/content's raw markdown route (`/raw/<path>.md`) returned 404
 **Done when:** every keymap in `redesign-plan.md` §10 works, reduced motion is respected, and clean-mode Lighthouse is unchanged.
 
 ## M7: Launch
+Note from M3: Studio adds about 260 KB (45 KB compressed) to every visitor's main JavaScript. Decide here whether production is built without Studio, with editing on staging only and content reaching `main` through the staging to main PR.
 - [ ] DNS → Coolify behind Cloudflare; `www` → apex 301; old paths 301
 - [ ] Retire `api.sirlano.com` + the old React build
 - [ ] Search Console + Bing (sitemaps), IndexNow; update the GitHub/LinkedIn links

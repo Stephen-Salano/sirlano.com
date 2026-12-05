@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { readingMinutes } from '../build/content-transform'
 import { diagramKey } from '../shared/utils/mermaid'
+import { readingMinutes } from '../shared/utils/reading'
 
 describe('diagramKey', () => {
   it('is stable for the same source and differs for another', () => {
@@ -11,8 +11,11 @@ describe('diagramKey', () => {
 })
 
 describe('readingMinutes', () => {
-  it('ignores frontmatter and code, and never returns less than a minute', () => {
-    expect(readingMinutes('---\ntitle: x\n---\nshort')).toBe(1)
-    expect(readingMinutes(`---\nt: x\n---\n${'word '.repeat(600)}\n\`\`\`\n${'code '.repeat(5000)}\n\`\`\``)).toBe(3)
+  it('counts prose at 200 words a minute, skips code, and is at least 1', () => {
+    expect(readingMinutes({ value: [['p', {}, 'short']] })).toBe(1)
+    const prose = ['p', {}, 'word '.repeat(600)]
+    const code = ['pre', { language: 'java' }, ['code', {}, 'code '.repeat(5000)]]
+    expect(readingMinutes({ value: [prose, ['div', {}, code]] })).toBe(3)
+    expect(readingMinutes(undefined)).toBe(1)
   })
 })

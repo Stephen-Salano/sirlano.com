@@ -1,62 +1,89 @@
-# Grouped as in docs/redesign-plan.md §7. Icons only where devicon has a small one; the rest are text chips.
-# Linux (195 KB) and Maven (16 KB) devicons are too heavy to inline, so they stay text-only.
 groups:
   - label: Languages
     items:
-      - { name: Java, icon: i-devicon-java }
-      - { name: Kotlin, icon: i-devicon-kotlin }
-      - { name: TypeScript, icon: i-devicon-typescript }
-      - { name: SQL, icon: i-devicon-postgresql }
+      - name: Java
+        icon: i-devicon-java
+      - name: Kotlin
+        icon: i-devicon-kotlin
+      - name: TypeScript
+        icon: i-devicon-typescript
+      - name: SQL
+        icon: i-devicon-postgresql
   - label: Backend
     items:
-      - { name: Spring Boot, icon: i-devicon-spring }
-      - { name: Spring Security }
-      - { name: Hibernate / JPA, icon: i-devicon-hibernate }
-      - { name: REST }
-      - { name: Node.js, icon: i-devicon-nodejs }
+      - name: Spring Boot
+        icon: i-devicon-spring
+      - name: Spring Security
+      - name: Hibernate / JPA
+        icon: i-devicon-hibernate
+      - name: REST
+      - name: Node.js
+        icon: i-devicon-nodejs
   - label: Data
     items:
-      - { name: PostgreSQL, icon: i-devicon-postgresql }
-      - { name: Neo4j, icon: i-devicon-neo4j }
-      - { name: PostGIS }
-      - { name: Neon }
-      - { name: Redis, icon: i-devicon-redis }
-      - { name: Flyway, icon: i-devicon-flyway }
-      - { name: Drizzle }
-      - { name: Supabase, icon: i-devicon-supabase, note: TIZI v1, since moved to Neon }
+      - name: PostgreSQL
+        icon: i-devicon-postgresql
+      - name: Neo4j
+        icon: i-devicon-neo4j
+      - name: PostGIS
+      - name: Neon
+      - name: Redis
+        icon: i-devicon-redis
+      - name: Flyway
+        icon: i-devicon-flyway
+      - name: Drizzle
+      - name: Supabase
+        icon: i-devicon-supabase
+        note: TIZI v1
+        since moved to Neon: null
   - label: Architecture & payments
     items:
-      - { name: Multi-tenancy }
-      - { name: RBAC }
-      - { name: Transactional outbox }
-      - { name: Background jobs (pg-boss) }
-      - { name: RabbitMQ, icon: i-devicon-rabbitmq }
-      - { name: Webhook idempotency }
-      - { name: Paystack }
+      - name: Multi-tenancy
+      - name: RBAC
+      - name: Transactional outbox
+      - name: Background jobs (pg-boss)
+      - name: RabbitMQ
+        icon: i-devicon-rabbitmq
+      - name: Webhook idempotency
+      - name: Paystack
   - label: Frontend
     items:
-      - { name: Nuxt, icon: i-devicon-nuxt }
-      - { name: Vue, icon: i-devicon-vuejs }
-      - { name: Vite, icon: i-devicon-vitejs }
-      - { name: Tailwind CSS, icon: i-devicon-tailwindcss }
+      - name: Nuxt
+        icon: i-devicon-nuxt
+      - name: Vue
+        icon: i-devicon-vuejs
+      - name: Vite
+        icon: i-devicon-vitejs
+      - name: Tailwind CSS
+        icon: i-devicon-tailwindcss
   - label: Infrastructure
     items:
-      - { name: Docker, icon: i-devicon-docker }
-      - { name: Linux }
-      - { name: Coolify }
-      - { name: Cloudflare R2, icon: i-devicon-cloudflare }
-      - { name: GitHub Actions, icon: i-devicon-githubactions }
-      - { name: Git, icon: i-devicon-git }
-      - { name: Sentry, icon: i-devicon-sentry }
-      - { name: Grafana, icon: i-devicon-grafana }
-      - { name: Prometheus, icon: i-devicon-prometheus }
+      - name: Docker
+        icon: i-devicon-docker
+      - name: Linux
+      - name: Coolify
+      - name: Cloudflare R2
+        icon: i-devicon-cloudflare
+      - name: GitHub Actions
+        icon: i-devicon-githubactions
+      - name: Git
+        icon: i-devicon-git
+      - name: Sentry
+        icon: i-devicon-sentry
+      - name: Grafana
+        icon: i-devicon-grafana
+      - name: Prometheus
+        icon: i-devicon-prometheus
   - label: Testing & tools
     items:
-      - { name: JUnit, icon: i-devicon-junit }
-      - { name: Mockito }
-      - { name: Vitest }
-      - { name: Maven }
-      - { name: MapStruct }
-      - { name: SpringDoc }
-      - { name: Neovim, icon: i-devicon-neovim }
-      - { name: IntelliJ, icon: i-devicon-intellij }
+      - name: JUnit
+        icon: i-devicon-junit
+      - name: Mockito
+      - name: Vitest
+      - name: Maven
+      - name: MapStruct
+      - name: SpringDoc
+      - name: Neovim
+        icon: i-devicon-neovim
+      - name: IntelliJ
+        icon: i-devicon-intellij

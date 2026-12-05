@@ -95,9 +95,7 @@ export default defineContentConfig({
         // Slug of a project in content/work: the post joins that project's build log.
         project: z.string().optional(),
         cover: z.string().startsWith('/').optional(),
-        draft: z.boolean().default(true),
-        // Set by the content:file:afterParse hook (nuxt.config.ts), not written by hand.
-        readingTime: z.number().int().optional()
+        draft: z.boolean().default(true)
       })
     }),
 
