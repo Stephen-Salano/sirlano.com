@@ -17,8 +17,7 @@ const title = computed(() => props.profile.hero.title)
       :width="168"
       :height="240"
       priority
-      class="rise h-auto w-36 md:w-[168px]"
-      style="--rise-delay: 0ms"
+      class="rise-move h-auto w-36 md:w-[168px]"
     />
     <h1 id="hero-title" class="rise mt-6 font-display text-display text-highlighted" style="--rise-delay: 80ms">
       {{ profile.name }}

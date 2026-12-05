@@ -47,7 +47,10 @@ export default defineNuxtConfig({
   // Icons come from the installed @iconify-json sets and render on the server, so no request ever goes to the
   // Iconify API (CSP, offline, speed). Names live in content YAML, which the client-bundle scanner can't see.
   icon: {
-    serverBundle: 'local'
+    serverBundle: 'local',
+    // Missing icons fail loudly in dev instead of being fetched from api.iconify.design (a third party, and blocked by
+    // the CSP in production anyway).
+    fallbackToApi: false
   },
 
   image: {

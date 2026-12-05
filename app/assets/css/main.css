@@ -149,6 +149,18 @@
     animation-delay: var(--rise-delay, 0ms);
   }
 
+  /* For the LCP image: movement only. Chrome doesn't count an element as painted while its opacity is 0, so fading
+     the hero image in would delay LCP by the length of the fade. */
+  @keyframes rise-move {
+    from {
+      transform: translateY(14px);
+    }
+  }
+
+  .rise-move {
+    animation: rise-move 640ms var(--ease-out-soft) both;
+  }
+
   @supports (animation-timeline: view()) {
     .reveal {
       animation: rise linear both;
@@ -183,6 +195,7 @@
     }
 
     .rise,
+    .rise-move,
     .reveal {
       animation: none;
     }
