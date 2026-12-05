@@ -31,7 +31,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <article class="mx-auto max-w-(--container-page) px-6 pt-10 pb-20 lg:px-10">
+  <article class="mx-auto max-w-(--container-page) px-6 pt-10 pb-20 lg:px-10 xl:max-w-[66rem]">
     <NuxtLink to="/writing" class="inline-flex items-center gap-1 text-small text-muted hover:text-highlighted">
       <UIcon name="i-lucide-arrow-left" class="size-4" /> Writing
     </NuxtLink>
@@ -58,8 +58,9 @@ useSeoMeta({
       </p>
     </header>
 
-    <ArticleToc :links="post.body?.toc?.links ?? []" />
-    <ContentRenderer :value="post" class="article-prose" />
+    <ArticleBody :links="post.body?.toc?.links ?? []">
+      <ContentRenderer :value="post" class="article-prose" />
+    </ArticleBody>
 
     <nav v-if="newer || older" aria-label="More posts" class="mt-16 grid gap-4 border-t border-default pt-8 sm:grid-cols-2">
       <NuxtLink v-if="older" :to="older.path" class="group flex flex-col gap-1">

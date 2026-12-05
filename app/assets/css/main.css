@@ -75,6 +75,8 @@
   --ui-border-inverted: var(--color-ink);
 
   --ui-primary: var(--color-ink);
+  /* The sticky SiteHeader is h-16; Nuxt UI's sticky parts (ContentToc) sit below it. */
+  --ui-header-height: 4rem;
   /* Flat: no rounded corners on buttons, cards, chips or the photo (dots stay round). */
   --ui-radius: 0rem;
 }

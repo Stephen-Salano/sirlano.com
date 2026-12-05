@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import process from 'node:process'
 // M1 registers every module with the smallest config that boots. Each module is configured properly in its own
 // milestone: tokens and fonts (M2), collections and Studio auth (M3), CSP for Cal.com and Turnstile (M4), OG images,
 // JSON-LD and llms.txt content (M5).
@@ -79,6 +80,11 @@ export default defineNuxtConfig({
   },
 
   app: {
+    // One asset folder per build. Rolldown can change a chunk's contents without changing its name (the CSS list it
+    // preloads isn't in its hash), and /_nuxt is cached for a year, so a returning visitor would get a stale chunk after
+    // a deploy and the page would fail to load. A folder per commit (Coolify's SOURCE_COMMIT, else the build time)
+    // makes every deploy's URLs new, while files stay immutable within a build.
+    buildAssetsDir: `/_nuxt/${process.env.SOURCE_COMMIT?.slice(0, 8) || Date.now().toString(36)}/`,
     head: {
       htmlAttrs: { lang: 'en' },
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/logo-mark.svg' }]

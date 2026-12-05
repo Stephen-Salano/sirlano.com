@@ -23,3 +23,9 @@ list, it's new: look at it before merging.
 - Code blocks show without syntax highlighting or copy buttons in the preview. Studio renders from its own copy of the
   content, which keeps code as plain text.
 - A Mermaid diagram you've edited shows its source until you publish and the site rebuilds. Unchanged diagrams draw.
+
+## Asset folder per build
+Built JavaScript and CSS live under `/_nuxt/<build id>/` (Coolify's `SOURCE_COMMIT`, else the build time), cached for a
+year. Rolldown can change a chunk's contents without renaming it, so one shared `/_nuxt/` folder let returning visitors
+load a stale chunk after a deploy ("Failed to fetch dynamically imported module", a 500 page). Don't remove the build
+id from `app.buildAssetsDir` in `nuxt.config.ts`.
