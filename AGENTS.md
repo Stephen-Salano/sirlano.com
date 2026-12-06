@@ -14,7 +14,7 @@ Nuxt 4.7, Node 26, pnpm, @nuxt/ui v4, Tailwind 4, @nuxt/content v3 + nuxt-studio
 - TypeScript stays on 6.0.x until Volar and typescript-eslint support 7
 - @nuxt/ui registers @nuxt/fonts, @nuxt/icon and color-mode: configure them, don't add them to `modules`
 - `/llms.txt` belongs to nuxt-llms; nuxt-ai-ready's llms output (bundled in @nuxtjs/seo) is off
-- Staging sets `NUXT_SITE_ENV=staging`, which makes every page noindex
+- Staging sets `NUXT_SITE_ENV=staging`, which makes every page noindex. `NUXT_SITE_URL` and `NUXT_SITE_ENV` must reach the build too (Dockerfile ARGs): prerendered pages keep build-time values
 
 ## Commands
 `pnpm dev` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` · `pnpm content:check` and `pnpm smoke` (both after a build). CI (`.github/workflows/ci.yml`) runs all six. Expected build warnings: `docs/build-output.md`
