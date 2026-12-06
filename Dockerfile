@@ -14,8 +14,11 @@ COPY . .
 RUN --mount=type=cache,id=sirlano-pnpm-store,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile --offline
 
-# No build arguments: nothing secret is ever given to the build. Secrets reach the server at runtime as NUXT_*
-# variables; a value given to the build would be written into the server bundle.
+# Only the public site settings reach the build. Prerendered pages keep the values they were built with (robots
+# noindex on staging, canonical URLs), so Coolify must give these two at build time too. Secrets never come here: they
+# reach the server at runtime as NUXT_* variables, and a value given to the build would be written into the bundle.
+ARG NUXT_SITE_URL
+ARG NUXT_SITE_ENV
 RUN pnpm build
 
 FROM node:26-slim
