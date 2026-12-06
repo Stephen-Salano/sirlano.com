@@ -16,7 +16,7 @@ permissions:
 jobs:
   ci:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
 
     steps:
       - name: Checkout
@@ -54,3 +54,20 @@ jobs:
       # Starts the built server and checks what visitors get: pages, nav, drafts hidden, assets loading.
       - name: Smoke test
         run: pnpm run smoke
+
+      # The same image Coolify builds, run the way Coolify runs it: non-root user, staging site settings given to the
+      # build. Catches what the plain smoke test can't see (file permissions in the image, build-time settings).
+      - name: Docker image
+        run: >
+          docker build -t sirlano-ci
+          --build-arg NUXT_SITE_URL=https://staging.sirlano.com
+          --build-arg NUXT_SITE_ENV=staging .
+
+      - name: Smoke test (Docker)
+        run: |
+          docker run -d --name sirlano-ci -p 3918:3000 -e NUXT_SITE_URL=https://staging.sirlano.com -e NUXT_SITE_ENV=staging sirlano-ci
+          SMOKE_URL=http://localhost:3918 SMOKE_SITE_URL=https://staging.sirlano.com SMOKE_SITE_ENV=staging pnpm run smoke
+
+      - name: Docker logs
+        if: failure()
+        run: docker logs sirlano-ci || true

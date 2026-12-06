@@ -20,6 +20,9 @@ exactly when a post is published, case studies match their draft flag, and every
 Before changing how drafts, nav or content queries work, build with a post or case study flipped to `draft: false` and
 run it once more.
 
+CI also builds the Docker image with the staging site settings, runs it as Coolify does, and runs the same smoke
+test against it with `SMOKE_URL`, plus robots and canonical checks (`SMOKE_SITE_URL`, `SMOKE_SITE_ENV`).
+
 ## Content checks
 - `pnpm content:check` fails when a file in `content/` isn't in Studio's format (CI runs it after the build). Fix with
   `pnpm content:format`. Studio otherwise shows "This file doesn't match standard Comark syntax" for that file.
