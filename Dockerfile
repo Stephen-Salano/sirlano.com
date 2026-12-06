@@ -26,8 +26,11 @@ WORKDIR /app
 ENV NODE_ENV=production PORT=3000 HOST=0.0.0.0
 COPY --from=build /app/.output ./.output
 COPY --from=build /app/scripts/healthcheck.mjs ./healthcheck.mjs
-# @nuxt/content rebuilds its SQLite database in .data/ at runtime, so the non-root user must be able to write there.
-RUN mkdir -p .data && chown node:node .data
+# In production @nuxt/content rebuilds its SQLite database at .output/server/contents.sqlite when the server starts
+# (.data/ is the dev path). The non-root user must be able to create that file and its journal in that folder, or every
+# page the server renders live (404s, drafts, Studio) fails with "unable to open database file". Only the folder itself
+# changes owner: the server code inside stays root-owned and read-only.
+RUN chown node:node .output/server
 USER node
 EXPOSE 3000
 # Coolify can use this image check without curl or wget in the runtime stage.
